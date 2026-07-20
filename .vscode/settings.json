@@ -1,4 +1,25 @@
 {
+	"files.associations": {
+		"*.css": "tailwindcss"
+	},
+	"editor.quickSuggestions": {
+		"strings": "on"
+	},
+	"tailwindCSS.classAttributes": [
+		"class",
+		"ui",
+		"active-class",
+		"inactive-class",
+		"enter-active-class",
+		"enter-from-class",
+		"enter-to-class",
+		"leave-active-class",
+		"leave-from-class",
+		"leave-to-class"
+	],
+	"tailwindCSS.experimental.classRegex": [
+		["ui:\\s*{([^)]*)\\s*}", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
+	],
 
 	// --------------------------------------------------------------------------
 
@@ -41,5 +62,8 @@
 		"yaml",
 		"css",
 		"scss"
-	]
+	],
+	"[tailwindcss]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	}
 }

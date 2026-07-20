@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme {
+  --font-sans: "Mozilla Text", sans-serif;
+}
+
+:root {
+  --ui-radius: 0rem;
+
+  --ui-text-dimmed: var(--ui-color-neutral-700);
+  --ui-text-muted: var(--ui-color-neutral-800);
+  --ui-text-toned: var(--ui-color-neutral-900);
+  --ui-text: var(--ui-color-neutral-950);
+  --ui-text-highlighted: var(--ui-color-neutral-950);
+  --ui-text-inverted: var(--ui-color-neutral-100);
+
+  --ui-bg: var(--ui-color-neutral-600);
+  --ui-bg-muted: var(--ui-color-neutral-400);
+  --ui-bg-elevated: var(--ui-color-neutral-300);
+  --ui-bg-accented: var(--ui-color-neutral-200);
+  --ui-bg-inverted: var(--ui-color-neutral-900);
+
+  --ui-border: var(--ui-color-neutral-300);
+  --ui-border-muted: var(--ui-color-neutral-200);
+  --ui-border-accented: var(--ui-color-neutral-100);
+  --ui-border-inverted: var(--ui-color-neutral-900);
+}
+
+.dark {
+  --ui-text-dimmed: var(--ui-color-neutral-800);
+  --ui-text-muted: var(--ui-color-neutral-700);
+  --ui-text-toned: var(--ui-color-neutral-600);
+  --ui-text: var(--ui-color-neutral-200);
+  --ui-text-highlighted: var(--ui-color-neutral-100);
+  --ui-text-inverted: var(--ui-color-neutral-900);
+
+  --ui-bg: var(--ui-color-neutral-950);
+  --ui-bg-muted: var(--ui-color-neutral-900);
+  --ui-bg-elevated: var(--ui-color-neutral-800);
+  --ui-bg-accented: var(--ui-color-neutral-700);
+  --ui-bg-inverted: var(--ui-color-neutral-100);
+
+  --ui-border: var(--ui-color-neutral-900);
+  --ui-border-muted: var(--ui-color-neutral-800);
+  --ui-border-accented: var(--ui-color-neutral-700);
+  --ui-border-inverted: var(--ui-color-neutral-100);
+}
+
+@theme static {
+  --color-pierce-50: #f2fffd;
+  --color-pierce-100: #e4fffb;
+  --color-pierce-200: #c5fff7;
+  --color-pierce-300: #88fff0;
+  --color-pierce-400: #3fffec;
+  --color-pierce-500: #16fae7;
+  --color-pierce-600: #10cfbf;
+  --color-pierce-700: #0aa598;
+  --color-pierce-800: #068076;
+  --color-pierce-900: #035a53;
+  --color-pierce-950: #024842;
+}
