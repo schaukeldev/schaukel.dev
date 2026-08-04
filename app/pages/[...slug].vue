@@ -1,28 +1,21 @@
 <script setup lang="ts">
-import lottie from "lottie-web"
-import schaukel from "~/assets/animations/schaukel.json"
-
-useSeoMeta({
-	title: "schaukel",
-})
-
-const container = useTemplateRef("container")
-
-onMounted(() => {
-	if (!container.value) return
-
-	const animation = lottie.loadAnimation({
-		container: container.value,
-		autoplay: true,
-		loop: true,
-		animationData: schaukel,
-	})
-	animation.setSpeed(0.6)
-})
+const restarting = ref(false)
+const restartAnimation = async () => {
+	restarting.value = true
+	await nextTick()
+	restarting.value = false
+}
 </script>
 
 <template>
-	<div class="flex place-items-center place-content-center h-svh bg-[#00EAFF] dark:bg-[hsl(185,100%,45%)]">
-		<div ref="container" class="dark:invert w-sm max-w-[70vw]" />
+	<div class="flex place-items-center place-content-center flex-1">
+		<BrandingSvgAnimationLogo v-if="!restarting" class="w-40 max-w-1/2" />
+
+		<UButton
+			class="absolute bottom-4 left-1/2 -translate-x-1/2"
+			@click="restartAnimation"
+		>
+			restart animation
+		</UButton>
 	</div>
 </template>
