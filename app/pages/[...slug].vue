@@ -13,7 +13,9 @@
 		<!-- <BrandingAnimeLogo class="ring h-auto w-40" />
 		<BrandingAnimeLogo class="ring h-auto w-40" start-with="logo" /> -->
 
-		click the logo.
+		<!-- click the logo. -->
+
+		<BrandingSvgatorTest class="max-w-80 h-auto" />
 
 		<!-- <BrandingCssSvgAnimationLogo class="w-80 max-w-1/2 h-auto" /> -->
 	</div>

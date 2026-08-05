@@ -5,11 +5,12 @@ definePageMeta({
 </script>
 
 <template>
-	<div class="m-6 flex flex-col gap-4">
+	<div class="p-6 flex flex-col gap-4 max-w-2xl mx-auto">
 		<div class="flex gap-6 items-center justify-between mb-2">
-			<div class="font-black tracking-widest">
+			<!-- <div class="font-black tracking-widest">
 				SCHAUKEL
-			</div>
+			</div> -->
+			<BrandingAnimeLogo class="text-dimmed h-auto w-30" start-with="word" />
 
 			<div class="flex gap-2">
 				<UButton>button</UButton>
@@ -20,77 +21,65 @@ definePageMeta({
 
 		<UCard :ui="{ body: 'flex gap-2' }">
 			<template #header>
-				<span class="theme-showcase-heading">text colors</span>
+				<span class="text-xl font-black uppercase tracking-wide">text colors</span>
 			</template>
 
-			<span class="theme-showcase-box text-dimmed">Dimmed</span>
-			<span class="theme-showcase-box text-muted">Muted</span>
-			<span class="theme-showcase-box text-toned">Toned</span>
-			<span class="theme-showcase-box text-default">Text</span>
-			<span class="theme-showcase-box text-highlighted">Highlighted</span>
-			<span class="theme-showcase-box text-inverted bg-inverted">Inverted</span>
+			<span class="p-2 text-dimmed">Dimmed</span>
+			<span class="p-2 text-muted">Muted</span>
+			<span class="p-2 text-toned">Toned</span>
+			<span class="p-2 text-default">Text</span>
+			<span class="p-2 text-highlighted">Highlighted</span>
+			<span class="p-2 text-inverted bg-inverted">Inverted</span>
 		</UCard>
 
 		<UCard :ui="{ body: 'flex gap-2' }">
 			<template #header>
-				<span class="theme-showcase-heading">colors</span>
+				<span class="text-xl font-black uppercase tracking-wide">colors</span>
 			</template>
 
-			<span class="theme-showcase-box text-primary">Primary</span>
-			<span class="theme-showcase-box text-secondary">Secondary</span>
-			<span class="theme-showcase-box text-success">Success</span>
-			<span class="theme-showcase-box text-info">Info</span>
-			<span class="theme-showcase-box text-warning">Warning</span>
-			<span class="theme-showcase-box text-error">Error</span>
+			<span class="p-2 text-primary">Primary</span>
+			<span class="p-2 text-secondary">Secondary</span>
+			<span class="p-2 text-success">Success</span>
+			<span class="p-2 text-info">Info</span>
+			<span class="p-2 text-warning">Warning</span>
+			<span class="p-2 text-error">Error</span>
 		</UCard>
 
 		<UCard :ui="{ body: 'flex gap-2' }">
 			<template #header>
-				<span class="theme-showcase-heading">bg colors</span>
+				<span class="text-xl font-black uppercase tracking-wide">bg colors</span>
 			</template>
 
-			<span class="theme-showcase-box bg-default">Default</span>
-			<span class="theme-showcase-box bg-muted">Muted</span>
-			<span class="theme-showcase-box bg-elevated">Elevated</span>
-			<span class="theme-showcase-box bg-accented">Accented</span>
-			<span class="theme-showcase-box bg-inverted text-inverted">Inverted</span>
+			<span class="p-2 bg-default">Default</span>
+			<span class="p-2 bg-muted">Muted</span>
+			<span class="p-2 bg-elevated">Elevated</span>
+			<span class="p-2 bg-accented">Accented</span>
+			<span class="p-2 bg-inverted text-inverted">Inverted</span>
 		</UCard>
 
 		<UCard :ui="{ body: 'flex gap-2' }">
 			<template #header>
-				<span class="theme-showcase-heading">borders</span>
+				<span class="text-xl font-black uppercase tracking-wide">borders</span>
 			</template>
 
-			<span class="theme-showcase-box border border-default">Default</span>
-			<span class="theme-showcase-box border border-muted">Muted</span>
-			<span class="theme-showcase-box border border-accented">Accented</span>
-			<span class="theme-showcase-box border border-inverted">Inverted</span>
+			<span class="p-2 border border-default">Default</span>
+			<span class="p-2 border border-muted">Muted</span>
+			<span class="p-2 border border-accented">Accented</span>
+			<span class="p-2 border border-inverted">Inverted</span>
 		</UCard>
 
 		<UCard :ui="{ body: 'flex gap-2' }">
 			<template #header>
-				<span class="theme-showcase-heading">rounding</span>
+				<span class="text-xl font-black uppercase tracking-wide">rounding</span>
 			</template>
 
-			<span class="theme-showcase-box ring ring-default rounded-xs">xs</span>
-			<span class="theme-showcase-box ring ring-default rounded-sm">sm</span>
-			<span class="theme-showcase-box ring ring-default rounded-md">md</span>
-			<span class="theme-showcase-box ring ring-default rounded-lg">lg</span>
-			<span class="theme-showcase-box ring ring-default rounded-xl">xl</span>
-			<span class="theme-showcase-box ring ring-default rounded-2xl">2xl</span>
-			<span class="theme-showcase-box ring ring-default rounded-3xl">3xl</span>
+			<span class="p-2 ring ring-default rounded-xs">xs</span>
+			<span class="p-2 ring ring-default rounded-sm">sm</span>
+			<span class="p-2 ring ring-default rounded-md">md</span>
+			<span class="p-2 ring ring-default rounded-lg">lg</span>
+			<span class="p-2 ring ring-default rounded-xl">xl</span>
+			<span class="p-2 ring ring-default rounded-2xl">2xl</span>
+			<span class="p-2 ring ring-default rounded-3xl">3xl</span>
 		</UCard>
 	</div>
 </template>
-
-<style scoped>
-@import "tailwindcss";
-
-.theme-showcase-box {
-	@apply p-2;
-}
-
-.theme-showcase-heading {
-	@apply text-xl font-black uppercase tracking-wide;
-}
-</style>
