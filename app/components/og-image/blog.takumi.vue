@@ -12,10 +12,10 @@ defineProps<{
 
 <template>
 	<div
-		class="w-full h-full flex bg-pierce-950 relative overflow-hidden"
+		class="w-full h-full flex bg-mauve-900 relative overflow-hidden"
 		data-theme="dark"
 	>
-		<div class="absolute top-0 left-0 w-1.5 h-full bg-pierce-400" />
+		<div class="absolute top-0 left-0 w-1.5 h-full bg-yellow-400" />
 
 		<div class="flex flex-col justify-between flex-1 px-20 py-16">
 			<div />
@@ -23,7 +23,7 @@ defineProps<{
 			<div class="flex flex-col gap-5">
 				<span
 					v-if="headline"
-					class="text-2xl font-medium text-pierce-400"
+					class="text-2xl font-medium text-yellow-500"
 				>
 					{{ headline }}
 				</span>
@@ -37,7 +37,7 @@ defineProps<{
 
 				<p
 					v-if="description"
-					class="text-3xl/11 text-pierce-700"
+					class="text-3xl/11 text-mauve-500"
 					:style="{ lineClamp: 2, textOverflow: 'ellipsis' }"
 				>
 					{{ description }}
@@ -45,8 +45,8 @@ defineProps<{
 			</div>
 
 			<div class="flex items-center gap-4">
-				<div class="h-px flex-1 bg-pierce-900" />
-				<span class="text-xl text-pierce-800">schaukel.dev</span>
+				<div class="h-px flex-1 bg-mauve-800" />
+				<span class="text-xl text-mauve-600">schaukel.dev</span>
 			</div>
 		</div>
 	</div>

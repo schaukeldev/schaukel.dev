@@ -25,9 +25,7 @@ const blogActive = computed(() => {
 				<ULink to="/">
 					home
 				</ULink>
-				<ULink to="/theme">
-					theme
-				</ULink>
+
 				<ULink to="/blog" :active="blogActive">
 					blog
 				</ULink>

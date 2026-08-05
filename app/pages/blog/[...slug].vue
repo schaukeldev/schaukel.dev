@@ -113,7 +113,9 @@ const formatDate = (dateString: string) => {
 					</UCard>
 				</div>
 
-				<UPageBody class="max-w-3xl mx-auto">
+				<!-- ------------------------------------------------------------------ -->
+
+				<UPageBody class="max-w-3xl mx-auto mt-12">
 					<ContentRenderer
 						v-if="page.body"
 						:value="page"
