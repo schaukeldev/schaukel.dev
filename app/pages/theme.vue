@@ -2,6 +2,8 @@
 definePageMeta({
 	layout: "blank",
 })
+
+const logo = ref<"word" | "logo">("word")
 </script>
 
 <template>
@@ -80,6 +82,17 @@ definePageMeta({
 			<span class="p-2 ring ring-default rounded-xl">xl</span>
 			<span class="p-2 ring ring-default rounded-2xl">2xl</span>
 			<span class="p-2 ring ring-default rounded-3xl">3xl</span>
+		</UCard>
+
+		<UCard :ui="{ body: 'flex gap-2' }">
+			<template #header>
+				<span class="text-xl font-black uppercase tracking-wide">animated logo</span>
+			</template>
+
+			<div class="flex flex-col gap-4">
+				<BrandingAnimeLogo class="h-auto w-30" />
+				<BrandingHeaderLogo class="h-auto w-30" :current-state="logo" @click="logo = (logo === 'word' ? 'logo' : 'word')" />
+			</div>
 		</UCard>
 	</div>
 </template>

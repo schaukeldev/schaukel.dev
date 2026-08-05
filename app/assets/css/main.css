@@ -7,6 +7,7 @@
 
 :root {
 	--ui-radius: 0rem;
+	--ui-header-height: --spacing(16);
 
 	--ui-text-dimmed: var(--ui-color-neutral-600);
 	--ui-text-muted: var(--ui-color-neutral-700);
