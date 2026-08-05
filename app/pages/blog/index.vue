@@ -13,14 +13,19 @@ if (!posts.value) {
 </script>
 
 <template>
-	<UBlogPosts orientation="vertical" class="px-2">
-		<UBlogPost
-			v-for="(post, index) in posts"
-			:key="index"
-			variant="naked"
-			orientation="horizontal"
-			:to="post.path"
-			v-bind="post"
-		/>
-	</UBlogPosts>
+	<UMain class="px-2 md:px-6 max-w-4xl mx-auto">
+		<UContainer class="relative">
+			<UBlogPosts orientation="vertical" class="px-2 mt-10">
+				<UBlogPost
+					v-for="(post, index) in posts"
+					:key="index"
+					variant="naked"
+					orientation="horizontal"
+					:to="post.path"
+					v-bind="post"
+					:ui="{ image: 'shadow-lg rounded-[calc(var(--force-radius)*2)]' }"
+				/>
+			</UBlogPosts>
+		</UContainer>
+	</UMain>
 </template>

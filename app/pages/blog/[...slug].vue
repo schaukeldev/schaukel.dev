@@ -75,7 +75,7 @@ const formatDate = (dateString: string) => {
 						v-if="page.image"
 						:src="page.image"
 						:alt="page.title"
-						class="rounded-[calc(var(--force-radius)*2)] w-full h-75 object-cover object-center shadow-lg"
+						class="w-full h-75 object-cover object-center shadow-lg rounded-[calc(var(--force-radius)*2)]"
 					/>
 
 					<div class="my-4">

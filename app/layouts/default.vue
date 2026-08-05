@@ -6,6 +6,10 @@ const logoState = ref<"word" | "logo">(route.path === "/" ? "word" : "logo")
 router.beforeEach((to) => {
 	logoState.value = to.path === "/" ? "word" : "logo"
 })
+
+const blogActive = computed(() => {
+	return route.path.startsWith("/blog")
+})
 </script>
 
 <template>
@@ -24,7 +28,7 @@ router.beforeEach((to) => {
 				<ULink to="/theme">
 					theme
 				</ULink>
-				<ULink to="/blog">
+				<ULink to="/blog" :active="blogActive">
 					blog
 				</ULink>
 			</div>
