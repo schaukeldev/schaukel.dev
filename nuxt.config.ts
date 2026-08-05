@@ -4,8 +4,11 @@ export default defineNuxtConfig({
 	devtools: { enabled: true },
 	modules: [
 		"@nuxt/eslint",
+		"@nuxt/image",
 		"@nuxt/ui",
 		"@nuxt/content",
+		...(process.env.NUXT_STUDIO ? ["nuxt-studio"] : []),
+		"nuxt-og-image",
 	],
 	css: ["~/assets/css/main.css"],
 

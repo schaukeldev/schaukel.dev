@@ -1,7 +1,9 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-@theme {
+@source "../../../content/**/*";
+
+@theme static {
 	--font-sans: "Albert Sans", sans-serif;
 }
 
