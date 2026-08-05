@@ -5,13 +5,18 @@ const createImageSchema = () => z.object({
 	alt: z.string(),
 })
 
+const createAuthorSocialsSchema = () => z.array(z.object({
+	name: z.string(),
+	url: z.string(),
+	icon: z.string(),
+}))
+
 const createAuthorSchema = () => z.object({
 	name: z.string(),
 	description: z.string().optional(),
-	username: z.string().optional(),
-	twitter: z.string().optional(),
 	to: z.string().optional(),
 	avatar: createImageSchema().optional(),
+	socials: createAuthorSocialsSchema().optional(),
 })
 
 export default defineContentConfig({

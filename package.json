@@ -4,7 +4,8 @@
 	"private": true,
 	"scripts": {
 		"build": "nuxt build",
-		"dev": "NUXT_STUDIO=1 nuxt dev",
+		"dev": "nuxt dev",
+		"dev:studio": "NUXT_STUDIO=1 nuxt dev",
 		"generate": "nuxt generate",
 		"preview": "nuxt preview",
 		"postinstall": "nuxt prepare",

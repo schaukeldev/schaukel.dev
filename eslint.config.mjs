@@ -27,6 +27,11 @@ export default withNuxt(
 				"antfu/if-newline": "off",
 				"antfu/no-top-level-await": "off",
 				"antfu/top-level-function": "off",
+
+				"markdown/heading-increment": "off",
+				"markdown/no-missing-atx-heading-space": "off",
+				"markdown/no-multiple-h1": "off",
+
 				"n/prefer-global/process": ["error", "always"],
 				"no-console": "off",
 				"ts/explicit-function-return-type": "off",

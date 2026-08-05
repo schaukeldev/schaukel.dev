@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-@source "../../../content/**/*";
+@source "../../../content/**/*.md";
 
 @theme static {
 	--font-sans: "Albert Sans", sans-serif;
@@ -9,9 +9,11 @@
 
 :root {
 	--ui-radius: 0rem;
+	--force-radius: 0.25rem;
+
 	--ui-header-height: --spacing(16);
 
-	--ui-text-dimmed: var(--ui-color-neutral-600);
+	/* --ui-text-dimmed: var(--ui-color-neutral-600);
 	--ui-text-muted: var(--ui-color-neutral-700);
 	--ui-text-toned: var(--ui-color-neutral-800);
 	--ui-text: var(--ui-color-neutral-950);
@@ -27,11 +29,11 @@
 	--ui-border: var(--ui-color-neutral-600);
 	--ui-border-muted: var(--ui-color-neutral-800);
 	--ui-border-accented: var(--ui-color-neutral-900);
-	--ui-border-inverted: var(--ui-color-neutral-950);
+	--ui-border-inverted: var(--ui-color-neutral-950); */
 }
 
 .dark {
-	--ui-text-dimmed: var(--ui-color-neutral-800);
+	/* --ui-text-dimmed: var(--ui-color-neutral-800);
 	--ui-text-muted: var(--ui-color-neutral-700);
 	--ui-text-toned: var(--ui-color-neutral-600);
 	--ui-text: var(--ui-color-neutral-200);
@@ -47,7 +49,7 @@
 	--ui-border: var(--ui-color-neutral-900);
 	--ui-border-muted: var(--ui-color-neutral-800);
 	--ui-border-accented: var(--ui-color-neutral-700);
-	--ui-border-inverted: var(--ui-color-neutral-100);
+	--ui-border-inverted: var(--ui-color-neutral-100); */
 }
 
 @theme static {

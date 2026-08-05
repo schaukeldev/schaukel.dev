@@ -12,7 +12,7 @@
 </template>
 
 <style scoped>
-/* .frame {
+.frame {
 	animation: morph-frame 1.5s cubic-bezier(0.87, 0, 0.13, 1) infinite alternate;
 }
 
@@ -38,5 +38,5 @@
 	to {
 		d: path("M1088.45 147.1H1417.01V198.2H1088.45V147.1Z");
 	}
-} */
+}
 </style>

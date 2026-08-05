@@ -1,10 +1,12 @@
 export default defineAppConfig({
 	ui: {
 		colors: {
-			// primary: "wine",
 			// neutral: "banana",
-			primary: "abyss",
-			neutral: "pierce",
+			// primary: "wine",
+			// neutral: "pierce",
+			// primary: "abyss",
+			neutral: "mauve",
+			primary: "yellow",
 		},
 	},
 })
