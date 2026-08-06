@@ -8,6 +8,7 @@ export default defineNuxtConfig({
     "@nuxt/fonts",
     "@nuxt/ui",
     "@nuxt/content",
+    "@vueuse/nuxt",
     ...(process.env.NUXT_STUDIO ? ["nuxt-studio"] : []),
     "nuxt-og-image",
   ],

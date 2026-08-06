@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000"><metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description><dc:creator>RealFaviconGenerator</dc:creator><dc:source>https://realfavicongenerator.net</dc:source></rdf:Description></rdf:RDF></metadata><style>
+    #light-icon {
+      display: inline;
+    }
+    #dark-icon {
+      display: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      #light-icon {
+        display: none;
+      }
+      #dark-icon {
+        display: inline;
+      }
+    }
+  </style><g id="light-icon"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000"><g><g transform="matrix(1.953125,0,0,1.953125,0,0)"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none"><path d="M365.407 176.771H145.427L69.9915 392.189H0L99.5434 120H413.234L512 392.189H442.009L365.407 176.771Z" fill="#463947"></path><path d="M132.682 281.091H378.207V337.751H132.682V281.091Z" fill="#463947"></path><path d="M179.342 120.555H236.002V293.868H179.342V120.555Z" fill="#463947"></path><path d="M273.775 120.555H330.435V293.868H273.775V120.555Z" fill="#463947"></path></svg></g></g></svg></g><g id="dark-icon"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000"><g><g transform="matrix(1.953125,0,0,1.953125,0,0)"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none"><path d="M365.407 176.771H145.427L69.9915 392.189H0L99.5434 120H413.234L512 392.189H442.009L365.407 176.771Z" fill="#E7E4E7"></path><path d="M132.682 281.091H378.207V337.751H132.682V281.091Z" fill="#E7E4E7"></path><path d="M179.342 120.555H236.002V293.868H179.342V120.555Z" fill="#E7E4E7"></path><path d="M273.775 120.555H330.435V293.868H273.775V120.555Z" fill="#E7E4E7"></path></svg></g></g></svg></g></svg>

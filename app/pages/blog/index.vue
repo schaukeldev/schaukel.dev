@@ -1,4 +1,8 @@
 <script setup lang="ts">
+useSeoMeta({
+  title: "blog",
+})
+
 const { data: posts } = await useAsyncData("blogs", () => {
   return queryCollection("blog").order("date", "DESC").all()
 })
