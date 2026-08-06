@@ -171,6 +171,6 @@ const toggle = async () => {
 .frame,
 .leftLeg,
 .rightLeg {
-	transition: d v-bind(`${cssTransitionDuration}ms`) cubic-bezier(0.87, 0, 0.13, 1);
+	transition: d v-bind(`${cssTransitionDuration}ms`) var(--ease-in-out-expo);
 }
 </style>

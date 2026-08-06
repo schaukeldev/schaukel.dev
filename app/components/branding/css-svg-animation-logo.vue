@@ -13,7 +13,7 @@
 
 <style scoped>
 .frame {
-	animation: morph-frame 1.5s cubic-bezier(0.87, 0, 0.13, 1) infinite alternate;
+	animation: morph-frame 1.5s var(--ease-in-out-expo) infinite alternate;
 }
 
 @keyframes morph-frame {
@@ -27,7 +27,7 @@
 }
 
 .bar {
-	animation: morph-bar 1.5s cubic-bezier(0.87, 0, 0.13, 1) infinite alternate;
+	animation: morph-bar 1.5s var(--ease-in-out-expo) infinite alternate;
 }
 
 @keyframes morph-bar {

@@ -13,6 +13,8 @@
 
 	--ui-header-height: --spacing(16);
 
+	--ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+
 	/* --ui-text-dimmed: var(--ui-color-neutral-600);
 	--ui-text-muted: var(--ui-color-neutral-700);
 	--ui-text-toned: var(--ui-color-neutral-800);
