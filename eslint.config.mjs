@@ -17,7 +17,7 @@ export default withNuxt(
 
 			stylistic: {
 				quotes: "double",
-				indent: "tab",
+				indent: 2,
 			},
 
 			/// keep-sorted
