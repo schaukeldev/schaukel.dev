@@ -12,6 +12,7 @@ defineProps<{
 
 <template>
   <div
+    style="font-family: 'Albert Sans', sans-serif"
     class="w-full h-full flex bg-mauve-900 relative overflow-hidden"
     data-theme="dark"
   >
@@ -37,7 +38,7 @@ defineProps<{
 
         <p
           v-if="description"
-          class="text-3xl/11 text-mauve-500"
+          class="text-3xl/11 text-mauve-400"
           :style="{ lineClamp: 2, textOverflow: 'ellipsis' }"
         >
           {{ description }}
@@ -45,8 +46,9 @@ defineProps<{
       </div>
 
       <div class="flex items-center gap-4">
-        <div class="h-px flex-1 bg-mauve-800" />
-        <span class="text-xl text-mauve-600">schaukel.dev</span>
+        <BrandingWordmark class="h-5 w-auto text-mauve-700 mr-2" />
+        <div class="h-px flex-1 bg-mauve-700" />
+        <!-- <BrandingLogo class="h-10 w-auto text-mauve-800 ml-4" /> -->
       </div>
     </div>
   </div>

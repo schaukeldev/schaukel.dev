@@ -55,10 +55,13 @@ Here is a quick overview of the avenues that came to my head:
   - weirdly hard to find documentation besides the spec
 
 #### Using a library in JS
-*My preferred pick for this is anime.js. I know GSAP went free recently, but the couple of minutes I spent looking at it made it feel comparatively clunky and old. Also the anime.js documentation is just super pretty to look at.*
+*My preferred pick for this is [anime.js][animejs]. I know GSAP went free recently, but the couple of minutes I spent looking at it made it feel comparatively clunky and old. Also the anime.js documentation is just super pretty to look at.*
 - **pros**
   - easiest to implement; can handle path transformations automatically
   - can orchestrate and sync with other animations
 - **cons**
   - only works with js, has an impact on bundle size
   - said path transforms can sometimes look weird if not carefully crafted
+
+
+[animejs]: https://animejs.com

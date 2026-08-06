@@ -5,6 +5,7 @@ export default defineNuxtConfig({
   modules: [
     "@nuxt/eslint",
     "@nuxt/image",
+    "@nuxt/fonts",
     "@nuxt/ui",
     "@nuxt/content",
     ...(process.env.NUXT_STUDIO ? ["nuxt-studio"] : []),
@@ -26,6 +27,12 @@ export default defineNuxtConfig({
     clientBundle: {
       scan: true,
     },
+  },
+
+  fonts: {
+    families: [
+      { name: "Albert Sans", global: true },
+    ],
   },
 
   vite: {
