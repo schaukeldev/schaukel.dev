@@ -2,13 +2,13 @@
 const logoRef = useTemplateRef("logoRef")
 
 const pauseAnimation = ref(false)
-const wait = () => {
+const wait = async () => {
+  await new Promise(r => setTimeout(r, 1000))
+
   if (pauseAnimation.value) {
     return new Promise<void>((resolve) => {
       return watch(pauseAnimation, paused => !paused && resolve(), { once: true })
     })
-  } else {
-    return new Promise(r => setTimeout(r, 1000))
   }
 }
 
