@@ -148,6 +148,11 @@ watch(() => props.currentState, async () => {
 
   busy.value = false
 })
+
+defineExpose({
+  toLogo,
+  toWord,
+})
 </script>
 
 <template>
