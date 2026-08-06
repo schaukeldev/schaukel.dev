@@ -22,6 +22,12 @@ export default defineNuxtConfig({
     experimental: { sqliteConnector: "native" },
   },
 
+  icon: {
+    clientBundle: {
+      scan: true,
+    },
+  },
+
   vite: {
     optimizeDeps: {
       include: [
