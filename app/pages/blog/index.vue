@@ -1,31 +1,31 @@
 <script setup lang="ts">
 const { data: posts } = await useAsyncData("blogs", () => {
-	return queryCollection("blog").order("date", "DESC").all()
+  return queryCollection("blog").order("date", "DESC").all()
 })
 
 if (!posts.value) {
-	throw createError({
-		statusCode: 404,
-		statusMessage: "blogs posts not found",
-		fatal: true,
-	})
+  throw createError({
+    statusCode: 404,
+    statusMessage: "blogs posts not found",
+    fatal: true,
+  })
 }
 </script>
 
 <template>
-	<UMain class="px-2 md:px-6 max-w-4xl mx-auto">
-		<UContainer class="relative">
-			<UBlogPosts orientation="vertical" class="px-2 mt-10">
-				<UBlogPost
-					v-for="(post, index) in posts"
-					:key="index"
-					variant="naked"
-					orientation="horizontal"
-					:to="post.path"
-					v-bind="post"
-					:ui="{ image: 'shadow-lg rounded-[calc(var(--force-radius)*2)]' }"
-				/>
-			</UBlogPosts>
-		</UContainer>
-	</UMain>
+  <UMain class="px-2 md:px-6 max-w-4xl mx-auto">
+    <UContainer class="relative">
+      <UBlogPosts orientation="vertical" class="px-2 mt-10">
+        <UBlogPost
+          v-for="(post, index) in posts"
+          :key="index"
+          variant="naked"
+          orientation="horizontal"
+          :to="post.path"
+          v-bind="post"
+          :ui="{ image: 'shadow-lg rounded-[calc(var(--force-radius)*2)]' }"
+        />
+      </UBlogPosts>
+    </UContainer>
+  </UMain>
 </template>

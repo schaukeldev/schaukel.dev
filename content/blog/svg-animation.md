@@ -75,7 +75,7 @@ Deserunt voluptatem ullam eveniet facere distinctio animi dolor suscipit. Tempor
 ::u-collapsible
 :::u-button{label="some shit" color="neutral" variant="subtle" trailing-icon="i-lucide-chevron-down" block}
 
-#content
+# content
 ::steps{level="4"}
 #### Add the Nuxt UI module in your `nuxt.config.ts`
 
