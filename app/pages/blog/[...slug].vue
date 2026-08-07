@@ -76,6 +76,7 @@ const formatDate = (dateString: string) => {
             :src="page.image"
             :alt="page.title"
             class="w-full h-75 object-cover object-center shadow-lg rounded-[calc(var(--force-radius)*2)]"
+            width="800"
           />
 
           <div class="my-4">

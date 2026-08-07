@@ -7,7 +7,7 @@ const wait = async () => {
 
   if (pauseAnimation.value) {
     return new Promise<void>((resolve) => {
-      return watch(pauseAnimation, paused => !paused && resolve(), { once: true })
+      return watch(pauseAnimation, () => resolve(), { once: true })
     })
   }
 }

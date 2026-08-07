@@ -28,6 +28,7 @@ if (!posts.value) {
           :to="post.path"
           v-bind="post"
           :ui="{ image: 'shadow-lg rounded-[calc(var(--force-radius)*2)]' }"
+          :image="{ src: post.image, width: 800 }"
         />
       </UBlogPosts>
     </UContainer>
