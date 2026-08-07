@@ -54,10 +54,18 @@ Here is a quick overview of the avenues that came to my head:
   - super annoying to create
   - weirdly hard to find documentation besides the spec
 
+#### Lottie + Adobe After Effects
+- **pros**
+  - easiest to implement; AE is a professional tool
+  - can handle complex animations with many layers
+- **cons**
+  - AE is paid **Adobe** software
+  - only works with js, has an impact on bundle size
+
 #### Using a library in JS
 *My preferred pick for this is [anime.js][animejs]. I know GSAP went free recently, but the couple of minutes I spent looking at it made it feel comparatively clunky and old. Also the anime.js documentation is just super pretty to look at.*
 - **pros**
-  - easiest to implement; can handle path transformations automatically
+  - relatively easy to implement; can handle path transformations automatically
   - can orchestrate and sync with other animations
 - **cons**
   - only works with js, has an impact on bundle size
