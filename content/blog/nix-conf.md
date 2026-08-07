@@ -17,10 +17,11 @@ author:
     - name: github
       url: https://github.com/vaaski
       icon: simple-icons:github
-date: 2026-08-05
+date: 1918-11-12
 description: why spend a couple of minutes in a settings gui when you can spend hours and days writing .nix files?
 image: /blog/nix-conf/hero.png
 minRead: 69
+published: false
 ---
 
 wip

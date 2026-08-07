@@ -4,8 +4,10 @@ useSeoMeta({
 })
 
 const { data: posts } = await useAsyncData("blogs", () => {
-  return queryCollection("blog")
-    .where("published", "=", true)
+  const baseSearch = queryCollection("blog")
+  const search = import.meta.dev ? baseSearch : baseSearch.where("published", "=", true)
+
+  return search
     .order("date", "DESC")
     .all()
 })
