@@ -48,6 +48,13 @@ const formatDate = (dateString: string) => {
   <UMain class="px-2 md:px-6 max-w-4xl mx-auto">
     <UContainer class="relative min-h-screen">
       <UPage v-if="page">
+        <UAlert
+          v-if="!page.published"
+          title="This article has not been marked as published."
+          icon="lucide:alert-triangle"
+          color="error"
+        />
+
         <div class="flex flex-col gap-3 mt-8">
           <div class="flex text-xs text-muted items-center justify-between gap-2">
             <ULink

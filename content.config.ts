@@ -29,6 +29,7 @@ export default defineContentConfig({
         date: z.date(),
         image: z.string().nonempty().editor({ input: "media" }),
         author: createAuthorSchema(),
+        published: z.boolean().default(true),
       }),
     }),
   },
