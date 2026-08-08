@@ -17,7 +17,7 @@ author:
     - name: github
       url: https://github.com/vaaski
       icon: simple-icons:github
-date: 1918-11-12
+date: 1989-11-09
 description: the web turns to shit at lightning speed. luckily for us the whole thing is built in a pretty open way and we can inject code into websites to take back some control.
 image: /blog/userscript/hero.png
 minRead: 69

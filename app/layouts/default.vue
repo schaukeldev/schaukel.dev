@@ -1,10 +1,10 @@
 <script setup lang="ts">
 const route = useRoute()
 const router = useRouter()
-const logoState = ref<"word" | "logo">(route.path === "/" ? "word" : "logo")
+const logoState = ref<"word" | "logo">(route.path === "/" ? "logo" : "word")
 
 router.beforeEach((to) => {
-  logoState.value = to.path === "/" ? "word" : "logo"
+  logoState.value = to.path === "/" ? "logo" : "word"
 })
 
 const blogActive = computed(() => {
@@ -14,7 +14,7 @@ const blogActive = computed(() => {
 
 <template>
   <div class="relative min-h-svh flex flex-col">
-    <div class="h-(--ui-header-height) px-6 select-none flex justify-between items-center w-full">
+    <nav class="h-(--ui-header-height) px-6 select-none flex justify-between items-center w-full fixed">
       <NuxtLink to="/">
         <BrandingHeaderLogo class="text-dimmed h-auto w-30" :current-state="logoState" />
       </NuxtLink>
@@ -30,9 +30,9 @@ const blogActive = computed(() => {
           blog
         </ULink>
       </div>
-    </div>
+    </nav>
 
-    <div class="min-h-[calc(100vh-var(--ui-header-height))] flex-1 flex flex-col">
+    <div class="min-h-[calc(100vh-var(--ui-header-height))] flex-1 flex flex-col pt-(--ui-header-height)">
       <slot />
     </div>
   </div>

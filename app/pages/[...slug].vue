@@ -1,6 +1,12 @@
 <template>
-  <div class="flex flex-col place-items-center place-content-center flex-1 gap-12">
-    <div class="wip">
+  <div class="flex flex-col flex-1">
+    <div class="flex min-h-[calc(100vh-var(--ui-header-height))] flex-col place-items-center place-content-center">
+      <BrandingCssSvgAnimationLogo class="w-150 max-w-3/5" />
+    </div>
+
+    <!-- fold ------------------------------------------------------------- -->
+
+    <div class="wip flex min-h-[calc(100vh-var(--ui-header-height))] place-items-center place-content-center bg-linear-to-b to-neutral-950 light:to-neutral-400">
       work in progress<span>.</span><span>.</span><span>.</span>
     </div>
   </div>
