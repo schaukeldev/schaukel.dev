@@ -14,7 +14,7 @@ const blogActive = computed(() => {
 
 <template>
   <div class="relative min-h-svh flex flex-col">
-    <nav class="h-(--ui-header-height) px-6 select-none flex justify-between items-center w-full fixed">
+    <nav class="h-(--ui-header-height) px-6 select-none flex justify-between items-center w-full fixed z-5 bg-default/70 backdrop-blur-sm">
       <NuxtLink to="/">
         <BrandingHeaderLogo class="text-dimmed h-auto w-30" :current-state="logoState" />
       </NuxtLink>
