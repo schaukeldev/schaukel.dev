@@ -71,5 +71,9 @@ Here is a quick overview of the avenues that came to my head:
   - only works with js, has an impact on bundle size
   - said path transforms can sometimes look weird if not carefully crafted
 
+## See also
+
+- CSS-Tricks - [The Many Tools for Shape Morphing](https://css-tricks.com/many-tools-shape-morphing/)
+
 
 [animejs]: https://animejs.com
