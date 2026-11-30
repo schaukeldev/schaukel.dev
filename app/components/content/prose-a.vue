@@ -5,7 +5,10 @@ const props = defineProps<{
   href: string
 }>()
 
-const target = computed(() => (props.href.startsWith("/") ? "_self" : "_blank"))
+const target = computed(() => {
+  if (props.href.startsWith("/")) return "_self"
+  return "_blank"
+})
 </script>
 
 <template>

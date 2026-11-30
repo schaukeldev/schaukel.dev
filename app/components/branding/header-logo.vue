@@ -54,14 +54,28 @@ const viewBoxStates = {
 }
 
 const initialState = props.currentState
-const startPositions = {
-  frame: props.currentState === "word" ? frameStates.inWord : frameStates.spread,
-  bar: props.currentState === "word" ? barStates.inWord : barStates.seat,
-  leftLeg: props.currentState === "word" ? leftLegStates.tucked : leftLegStates.extended,
-  rightLeg: props.currentState === "word" ? rightLegStates.tucked : rightLegStates.extended,
-  letters: { opacity: props.currentState === "word" ? 1 : 0 },
-  viewBox: props.currentState === "word" ? viewBoxStates.word : viewBoxStates.logo,
+const getStartPositions = () => {
+  if (props.currentState === "word") {
+    return {
+      frame: frameStates.inWord,
+      bar: barStates.inWord,
+      leftLeg: leftLegStates.tucked,
+      rightLeg: rightLegStates.tucked,
+      letters: { opacity: 1 },
+      viewBox: viewBoxStates.word,
+    }
+  }
+
+  return {
+    frame: frameStates.spread,
+    bar: barStates.seat,
+    leftLeg: leftLegStates.extended,
+    rightLeg: rightLegStates.extended,
+    letters: { opacity: 0 },
+    viewBox: viewBoxStates.logo,
+  }
 }
+const startPositions = getStartPositions()
 
 const cssTransitionDuration = ref(1000)
 

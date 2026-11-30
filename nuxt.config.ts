@@ -9,7 +9,7 @@ export default defineNuxtConfig({
     "@nuxt/ui",
     "@nuxt/content",
     "@vueuse/nuxt",
-    ...(process.env.NUXT_STUDIO ? ["nuxt-studio"] : []),
+    !!process.env.NUXT_STUDIO && "nuxt-studio",
     "nuxt-og-image",
   ],
   css: ["~/assets/css/main.css"],

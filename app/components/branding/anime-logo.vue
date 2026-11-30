@@ -47,14 +47,27 @@ const viewBoxStates = {
   logo: "1023 0 1300 250",
 }
 
-const startPositions = computed(() => ({
-  frame: props.startWith === "word" ? frameStates.inWord : frameStates.spread,
-  bar: props.startWith === "word" ? barStates.inWord : barStates.seat,
-  leftLeg: props.startWith === "word" ? leftLegStates.tucked : leftLegStates.extended,
-  rightLeg: props.startWith === "word" ? rightLegStates.tucked : rightLegStates.extended,
-  letters: { opacity: props.startWith === "word" ? 1 : 0 },
-  viewBox: props.startWith === "word" ? viewBoxStates.word : viewBoxStates.logo,
-}))
+const startPositions = computed(() => {
+  if (props.startWith === "word") {
+    return {
+      frame: frameStates.inWord,
+      bar: barStates.inWord,
+      leftLeg: leftLegStates.tucked,
+      rightLeg: rightLegStates.tucked,
+      letters: { opacity: 1 },
+      viewBox: viewBoxStates.word,
+    }
+  }
+
+  return {
+    frame: frameStates.spread,
+    bar: barStates.seat,
+    leftLeg: leftLegStates.extended,
+    rightLeg: rightLegStates.extended,
+    letters: { opacity: 0 },
+    viewBox: viewBoxStates.logo,
+  }
+})
 
 const cssTransitionDuration = ref(1000)
 
@@ -131,7 +144,8 @@ const toggle = async () => {
   if (busy.value) return
   busy.value = true
 
-  await (reversed.value ? toWord() : toLogo())
+  if (reversed.value) await toWord()
+  else await toLogo()
 
   busy.value = false
 }

@@ -109,7 +109,10 @@ const getEaseSegments = (keyframeCount: number) => {
     startParameter = endParameter
   }
 
-  return { keySplines: keySplines.join(";"), keyTimes: keyTimes.join(";") }
+  return {
+    keySplines: keySplines.join(";"),
+    keyTimes: keyTimes.join(";"),
+  }
 }
 
 const getKeySplines = (keyframes: string[]) => getEaseSegments(keyframes.length).keySplines

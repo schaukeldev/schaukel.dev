@@ -1,10 +1,15 @@
 <script setup lang="ts">
 const route = useRoute()
 const router = useRouter()
-const logoState = ref<"word" | "logo">(route.path === "/" ? "logo" : "word")
+const getLogoState = (path: string) => {
+  if (path === "/") return "logo"
+  return "word"
+}
+
+const logoState = ref(getLogoState(route.path))
 
 router.beforeEach((to) => {
-  logoState.value = to.path === "/" ? "logo" : "word"
+  logoState.value = getLogoState(to.path)
 })
 
 const blogActive = computed(() => {
