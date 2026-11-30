@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const route = useRoute()
 const router = useRouter()
-const getLogoState = (path: string) => {
+const getLogoState = (path: string): "word" | "logo" => {
   if (path === "/") return "logo"
   return "word"
 }

@@ -9,7 +9,8 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "typecheck": "nuxt typecheck"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.162",
@@ -43,6 +44,7 @@
     "eslint-plugin-format": "^2.0.1",
     "eslint-plugin-vaaski": "^3.1.1",
     "nuxtseo-devtools-host": "^1.0.3",
-    "prettier": "^3.10.1"
+    "prettier": "^3.10.1",
+    "vue-tsc": "^3.3.14"
   }
 }
