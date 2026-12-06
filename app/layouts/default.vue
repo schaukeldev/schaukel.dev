@@ -26,7 +26,7 @@ const blogActive = computed(() => {
 
       <!-- <span class="font-black tracking-[0.25em] uppercase text-dimmed">Schaukel</span> -->
 
-      <div class="text-sm flex gap-2">
+      <!-- <div class="text-sm flex gap-2">
         <ULink to="/">
           home
         </ULink>
@@ -34,7 +34,7 @@ const blogActive = computed(() => {
         <ULink to="/blog" :active="blogActive">
           blog
         </ULink>
-      </div>
+      </div> -->
     </nav>
 
     <div class="min-h-[calc(100vh-var(--ui-header-height))] flex-1 flex flex-col pt-(--ui-header-height)">

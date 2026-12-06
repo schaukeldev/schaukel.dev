@@ -7,7 +7,7 @@
     <!-- fold ------------------------------------------------------------- -->
 
     <div class="wip flex min-h-[calc(100vh-var(--ui-header-height))] place-items-center place-content-center bg-linear-to-b to-neutral-950 light:to-neutral-400">
-      work in progress<span>.</span><span>.</span><span>.</span>
+      check back soon<span>.</span><span>.</span><span>.</span>
     </div>
   </div>
 </template>
