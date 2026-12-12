@@ -38,7 +38,9 @@
         "title": "Custom Solutions",
         "description": "Software built around your problem, not the other way round."
       }
-    }
+    },
+    "help": "Drag the cards or use the arrow keys to reorder them.",
+    "moved": "{title} moved to position {position}."
   },
   "projects": {
     "eyebrow": "What we build",

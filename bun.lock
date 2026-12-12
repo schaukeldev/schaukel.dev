@@ -18,6 +18,7 @@
         "@takumi-rs/core": "^2.22.1",
         "@unhead/vue": "^3.5.4",
         "@vgpu/wgsl": "^0.6.0",
+        "@vgpu/wgsl-std": "^0.6.0",
         "@vueuse/core": "^15.1.0",
         "@vueuse/nuxt": "^15.1.0",
         "animejs": "^4.5.0",

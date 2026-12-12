@@ -38,7 +38,9 @@
         "title": "Custom Solutions",
         "description": "Software, die um euer Problem herum gebaut ist, nicht umgekehrt."
       }
-    }
+    },
+    "help": "Ziehe die Karten oder nutze die Pfeiltasten, um sie umzusortieren.",
+    "moved": "{title} ist jetzt an Position {position}."
   },
   "projects": {
     "eyebrow": "Was wir bauen",
