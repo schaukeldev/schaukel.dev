@@ -1,11 +1,11 @@
 import type { CardRegistry } from "~/gpu/liquid/cards"
-import { animate, createSpring, utils } from "animejs"
+import { animate, spring, utils } from "animejs"
 
 type Offset = { x: number, y: number }
 
 /** Springs for cards: release snaps back softly, reorders glide a little faster. */
-const RELEASE_SPRING = createSpring({ stiffness: 170, damping: 21 })
-const REORDER_SPRING = createSpring({ stiffness: 220, damping: 26 })
+const RELEASE_SPRING = spring({ stiffness: 170, damping: 21 })
+const REORDER_SPRING = spring({ stiffness: 220, damping: 26 })
 
 /**
  * Owns each card's visual translate. Drag offsets are also written to the card's

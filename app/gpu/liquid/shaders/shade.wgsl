@@ -36,6 +36,9 @@ const SHADOW_OFFSET = vec2f(4.0, 14.0);
 const SHADOW_FALLOFF = 26.0;
 const SHADOW = 0.35;
 const SHADOW_INNER = 18.0;
+// The shadow fades out over this many CSS px before the canvas edge, so the
+// canvas bounds never show as a dark rectangle on a lit background.
+const SHADOW_EDGE = 32.0;
 // Gradient span in field texels: smooth normals across the middle of a neck.
 const GRADIENT_SPAN = 2.5;
 
@@ -54,7 +57,9 @@ fn gradientAt(uv: vec2f) -> vec2f {
 fn shadowAt(uv: vec2f) -> f32 {
   let d = fieldAt(uv - SHADOW_OFFSET / shade.viewport).r;
   let inside = smoothstep(-SHADOW_INNER, 0.0, d);
-  return select(inside, exp(-d / SHADOW_FALLOFF), d > 0.0) * SHADOW;
+  let p = uv * shade.viewport;
+  let border = min(min(p.x, p.y), min(shade.viewport.x - p.x, shade.viewport.y - p.y));
+  return select(inside, exp(-d / SHADOW_FALLOFF), d > 0.0) * SHADOW * smoothstep(0.0, SHADOW_EDGE, border);
 }
 
 fn coverage(d: f32) -> f32 {

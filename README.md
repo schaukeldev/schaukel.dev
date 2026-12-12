@@ -1,75 +1,42 @@
-# Nuxt Minimal Starter
+# schaukel.dev
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Homepage of Schaukel GbR. Nuxt 4, Nuxt UI, vgpu (WebGPU effects), Anime.js. Bun everywhere.
 
-## Setup
-
-Make sure to install dependencies:
+## Development
 
 ```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
 bun install
+bun run dev        # http://localhost:3000
+bun run lint
+bun run typecheck
 ```
 
-## Development Server
+## Configuration
 
-Start the development server on `http://localhost:3000`:
+Copy `.env.example` to `.env` and fill it in:
+
+| Variable | Purpose |
+| --- | --- |
+| `NUXT_APP_SECRET` | Signs OG image URLs; at least 32 characters (`openssl rand -hex 32`) |
+| `NUXT_SMTP_HOST`, `NUXT_SMTP_PORT`, `NUXT_SMTP_SECURE` | Mail server for the contact form |
+| `NUXT_SMTP_USER`, `NUXT_SMTP_PASS` | Mail server login |
+| `NUXT_SMTP_FROM` | Sender address of contact mails |
+| `NUXT_SMTP_TO` | Where contact mails go |
+
+## Docker
+
+The image installs, builds and runs on Bun (multi-stage, see `Dockerfile`). Native
+packages are built inside the image, so build on (or for) the target platform.
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+docker compose up -d --build   # reads .env, serves on port 3000 (PORT=8080 to change)
 ```
 
-## Production
-
-Build the application for production:
+Without compose:
 
 ```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+docker build -t schaukel-website .
+docker run -d --env-file .env -p 3000:3000 schaukel-website
 ```
 
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+The container has a health check on `/`. Put a reverse proxy with TLS in front of it.

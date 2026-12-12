@@ -94,7 +94,9 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
   let aa = max(length(fwidth(p)), 0.0006);
   let edge = roundedBox(p, CARD_HALF, 0.055);
   let silhouette = 1.0 - smoothstep(-aa, aa, edge);
-  let shadow = exp(-max(roundedBox(screen - vec2f(0.025, 0.06), CARD_HALF - 0.01, 0.055), 0.0) * 22.0) * 0.6;
+  // Drop shadow, faded out before the canvas edge so its bounds never show.
+  let border = min(min(uv.x, uv.y), min(1.0 - uv.x, 1.0 - uv.y));
+  let shadow = exp(-max(roundedBox(screen - vec2f(0.015, 0.035), CARD_HALF - 0.01, 0.055), 0.0) * 30.0) * 0.5 * smoothstep(0.0, 0.05, border);
 
   // Light: a soft band sweeping across the card around the pointer.
   let hover = clamp(params.hover, 0.0, 1.0);

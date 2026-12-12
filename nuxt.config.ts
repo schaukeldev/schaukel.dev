@@ -40,7 +40,8 @@ export default defineNuxtConfig({
   },
 
   nitro: {
-    preset: "node-server",
+    // Bun runs the server (see Dockerfile); tracing then picks Bun builds of dependencies.
+    preset: "bun",
   },
 
   i18n: {

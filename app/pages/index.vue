@@ -8,7 +8,7 @@ useSeoMeta({
 
 <template>
   <div class="flex flex-col">
-    <HomeOceanBackdrop />
+    <HomeCrtBackdrop />
     <HomeHeroSection />
     <HomeServicesSection />
     <HomeProjectsSection />

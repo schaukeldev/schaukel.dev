@@ -10,7 +10,7 @@ A homepage for Schaukel GbR (IT solutions) with a dark, mysterious, artsy look.
 
 | Area | Choice |
 | --- | --- |
-| Framework | Nuxt 4, server-rendered (Nitro preset `node-server`) |
+| Framework | Nuxt 4, server-rendered (Nitro preset `bun`) |
 | UI | Nuxt UI 4 |
 | GPU graphics | [vgpu](https://vgpu.sh) + `@vgpu/wgsl` (Vite WGSL loader) |
 | Animation / scrolling | Anime.js 4 |
@@ -40,7 +40,7 @@ The vgpu MCP server (`https://vgpu.sh/api/mcp`) is registered in `.mcp.json`.
 ## Home page
 
 1. **Header**: animated logo, locale toggle with flag emojis (🇩🇪 / 🇬🇧), link to the blog.
-2. **Background**: vgpu "Particles ocean" (`fft-ocean`), fixed behind the page, driven by scroll.
+2. **Background**: CRT Warp from Vue Bits (WebGL2, black phosphor on #111), fixed behind the page. Replaced the vgpu particle ocean, which was too eye-catching.
 3. **Hero**: "Software mit Schwung" (DE) / "Software with Momentum" (EN).
 4. **Services**: draggable liquid-glass cards (vgpu `liquid-layout`), reordering animated with Anime.js instead of Motion.
    - Websites & Webshops
@@ -55,7 +55,7 @@ The vgpu MCP server (`https://vgpu.sh/api/mcp`) is registered in `.mcp.json`.
 7. **Contact**: form with email and message. A server route sends it via SMTP. Honeypot field and rate limit against spam.
 8. **Footer**: imprint and privacy policy (placeholder text).
 
-Scrolling: Anime.js scroll-driven animations reveal sections and move the camera over the ocean.
+Scrolling: Anime.js scroll-driven animations reveal sections and fade the hero out.
 
 ## Technical notes
 
@@ -74,10 +74,10 @@ app/
     branding/          logo and logo animations (existing)
     layout/            header, footer, locale toggle
     home/              one folder per section: hero, services, projects, team, contact
-    gpu/               client-only canvas components (ocean, liquid cards, holo card)
+    gpu/               client-only canvas components (CRT backdrop, liquid cards, holo card)
   composables/         use-gpu-device, use-webgpu-support, use-scroll-choreography, ...
   gpu/                 framework-free renderers, one folder per effect
-    ocean/             renderer, passes, shaders/*.wgsl
+    crt/               CRT backdrop (WebGL2): renderer, passes, GLSL shaders, LICENSE.md
     liquid/
     holo/
   data/                typed static content (services, projects, team)
@@ -98,5 +98,5 @@ shared/
 4. ✅ **Liquid-glass cards**: port, drag with Anime.js.
 5. ✅ **Holo cards**: runtime textures from photo and name, gyroscope.
 6. ✅ **Scrolling**: Anime.js scroll choreography across all sections.
-7. **Docker**: Bun-based multi-stage Dockerfile, `.dockerignore`, `.env.example` with SMTP variables.
+7. ✅ **Docker**: Bun-based multi-stage Dockerfile, `.dockerignore`, `.env.example` with SMTP variables.
 8. **Polish**: lint and typecheck, mobile and no-WebGPU checks, accessibility.
