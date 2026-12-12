@@ -1,0 +1,99 @@
+{
+  "nav": {
+    "services": "Leistungen",
+    "projects": "Projekte",
+    "team": "Team",
+    "contact": "Kontakt",
+    "blog": "Blog",
+    "language": "Sprache",
+    "menu": "Menü"
+  },
+  "hero": {
+    "claim": "Swing into success",
+    "lead": "IT-Lösungen von Schaukel. Websites, Apps, Hosting und alles dazwischen.",
+    "cta": "Kontakt aufnehmen",
+    "scroll": "Nach unten scrollen"
+  },
+  "services": {
+    "eyebrow": "Was wir machen",
+    "title": "Leistungen",
+    "items": {
+      "websites": {
+        "title": "Websites & Webshops",
+        "description": "Schnelle, unverwechselbare Websites und Shops, die sich leicht pflegen lassen."
+      },
+      "apps": {
+        "title": "Apps",
+        "description": "Native und plattformübergreifende Apps für iOS, Android und das Web."
+      },
+      "hosting": {
+        "title": "Hosting",
+        "description": "Zuverlässiges Hosting, Domains und E-Mail, von uns betreut."
+      },
+      "it": {
+        "title": "IT & Technik",
+        "description": "Einrichtung, Support und Beratung für Hardware und Software."
+      },
+      "custom": {
+        "title": "Custom Solutions",
+        "description": "Software, die um euer Problem herum gebaut ist, nicht umgekehrt."
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "Was wir bauen",
+    "title": "Projekte",
+    "status": {
+      "wip": "In Arbeit"
+    },
+    "items": {
+      "c4": {
+        "title": "C4",
+        "description": "Gym-Software. Spind-Zugang steuern und mehr."
+      },
+      "chestsort": {
+        "title": "Chestsort",
+        "description": "iOS-App. Behalte den Überblick über deine Sachen."
+      }
+    }
+  },
+  "team": {
+    "eyebrow": "Wer wir sind",
+    "title": "Team",
+    "role": "Mitgründer"
+  },
+  "contact": {
+    "eyebrow": "Sag hallo",
+    "title": "Kontakt",
+    "lead": "Erzähl uns von deinem Projekt. Wir melden uns meist innerhalb von ein bis zwei Tagen.",
+    "fields": {
+      "email": "E-Mail",
+      "message": "Nachricht"
+    },
+    "placeholders": {
+      "email": "du{'@'}beispiel.de",
+      "message": "Was können wir für dich tun?"
+    },
+    "errors": {
+      "email": "Bitte gib eine gültige E-Mail-Adresse ein.",
+      "message": "Bitte schreib mindestens 10 Zeichen."
+    },
+    "submit": "Nachricht senden",
+    "success": "Danke! Deine Nachricht ist unterwegs.",
+    "failure": "Senden fehlgeschlagen. Bitte versuch es später noch einmal."
+  },
+  "footer": {
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "rights": "Alle Rechte vorbehalten."
+  },
+  "legal": {
+    "placeholder": "Diese Seite folgt in Kürze.",
+    "imprint": {
+      "title": "Impressum"
+    },
+    "privacy": {
+      "title": "Datenschutzerklärung"
+    }
+  }
+}

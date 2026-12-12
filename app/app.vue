@@ -1,4 +1,16 @@
 <script setup lang="ts">
+import * as uiLocales from "@nuxt/ui/locale"
+
+const { locale } = useI18n()
+const uiLocale = computed(() => uiLocales[locale.value as keyof typeof uiLocales])
+
+const localeHead = useLocaleHead()
+useHead(() => ({
+  htmlAttrs: { lang: localeHead.value.htmlAttrs.lang },
+  link: localeHead.value.link,
+  meta: localeHead.value.meta,
+}))
+
 const darkModeFaviconBuster = ref(Date.now())
 watch(usePreferredDark(), () => {
   darkModeFaviconBuster.value = Date.now()
@@ -32,7 +44,7 @@ useHead({
 </script>
 
 <template>
-  <UApp>
+  <UApp :locale="uiLocale">
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>

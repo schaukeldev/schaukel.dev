@@ -1,0 +1,99 @@
+{
+  "nav": {
+    "services": "Services",
+    "projects": "Projects",
+    "team": "Team",
+    "contact": "Contact",
+    "blog": "Blog",
+    "language": "Language",
+    "menu": "Menu"
+  },
+  "hero": {
+    "claim": "Swing into success",
+    "lead": "IT solutions from Schaukel. Websites, apps, hosting and everything in between.",
+    "cta": "Get in touch",
+    "scroll": "Scroll down"
+  },
+  "services": {
+    "eyebrow": "What we do",
+    "title": "Services",
+    "items": {
+      "websites": {
+        "title": "Websites & Webshops",
+        "description": "Fast, distinctive websites and shops that are easy to run."
+      },
+      "apps": {
+        "title": "Apps",
+        "description": "Native and cross-platform apps for iOS, Android and the web."
+      },
+      "hosting": {
+        "title": "Hosting",
+        "description": "Reliable hosting, domains and email, managed for you."
+      },
+      "it": {
+        "title": "IT & Technology",
+        "description": "Setup, support and advice for your hardware and software."
+      },
+      "custom": {
+        "title": "Custom Solutions",
+        "description": "Software built around your problem, not the other way round."
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "What we build",
+    "title": "Projects",
+    "status": {
+      "wip": "Work in progress"
+    },
+    "items": {
+      "c4": {
+        "title": "C4",
+        "description": "Gym software. Control locker access and more."
+      },
+      "chestsort": {
+        "title": "Chestsort",
+        "description": "iOS app. Keep track of your stuff."
+      }
+    }
+  },
+  "team": {
+    "eyebrow": "Who we are",
+    "title": "Team",
+    "role": "Co-founder"
+  },
+  "contact": {
+    "eyebrow": "Say hello",
+    "title": "Contact",
+    "lead": "Tell us about your project. We usually reply within one or two days.",
+    "fields": {
+      "email": "Email",
+      "message": "Message"
+    },
+    "placeholders": {
+      "email": "you{'@'}example.com",
+      "message": "What can we do for you?"
+    },
+    "errors": {
+      "email": "Please enter a valid email address.",
+      "message": "Please write at least 10 characters."
+    },
+    "submit": "Send message",
+    "success": "Thanks! Your message is on its way.",
+    "failure": "Sending failed. Please try again later."
+  },
+  "footer": {
+    "imprint": "Imprint",
+    "privacy": "Privacy policy",
+    "rights": "All rights reserved."
+  },
+  "legal": {
+    "placeholder": "This page will follow soon.",
+    "imprint": {
+      "title": "Imprint"
+    },
+    "privacy": {
+      "title": "Privacy policy"
+    }
+  }
+}

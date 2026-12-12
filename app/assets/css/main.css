@@ -103,3 +103,14 @@
   --color-banana-900: #322f19;
   --color-banana-950: #1c1a0c;
 }
+
+/* Anchor targets land below the fixed header. */
+[id] {
+  scroll-margin-top: var(--ui-header-height);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
