@@ -6,6 +6,7 @@ import {
   GROW_DAMPING,
   GROW_OMEGA,
   HOLD_START,
+  HOVER_SWELL,
   K_DRAG,
   K_MOVING,
   K_REST,
@@ -81,8 +82,11 @@ export const emitBlob = (blob: Blob, dt: number, options: EmitOptions) => {
 
   const lag = options.reducedMotion ? 0 : LAG_SECONDS
   const size = 1 - MELT_SHRINK * blob.melt
-  const hw = blob.hw * size
-  const hh = blob.hh * size
+  const swell = options.reducedMotion
+    ? 0
+    : HOVER_SWELL * blob.hover
+  const hw = blob.hw * size + swell
+  const hh = blob.hh * size + swell
   const round = smoothstep(0, 0.75, blob.melt)
 
   options.writer.rect({

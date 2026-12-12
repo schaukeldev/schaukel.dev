@@ -16,6 +16,8 @@ const handle: CardHandle = {
   id: props.service.id,
   element: null,
   hovered: false,
+  pointerX: 0,
+  pointerY: 0,
   offsetX: 0,
   offsetY: 0,
   hue: 0,
@@ -27,6 +29,14 @@ onMounted(() => {
   unregister = props.registry.register(handle)
 })
 onBeforeUnmount(() => unregister?.())
+
+const onPointer = (event: PointerEvent, hovered: boolean) => {
+  // Touch has no hover; a tap should not leave a droplet behind.
+  if (event.pointerType === "touch") return
+  handle.hovered = hovered
+  handle.pointerX = event.clientX
+  handle.pointerY = event.clientY
+}
 
 defineExpose({ element: root })
 </script>
@@ -41,7 +51,7 @@ defineExpose({ element: root })
       glass ? 'bg-transparent' : 'bg-elevated/70 backdrop-blur-md border border-default',
       dragging ? 'cursor-grabbing z-20 backdrop-blur-sm' : 'z-10',
     ]"
-    @pointerenter="handle.hovered = true"
+    @pointerenter="onPointer($event, true)"
     @pointerleave="handle.hovered = false"
   >
     <UIcon :name="service.icon" class="size-6 text-primary" />

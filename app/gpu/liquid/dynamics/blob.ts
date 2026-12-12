@@ -10,6 +10,7 @@ import {
   STRAIN_LIMIT,
   STRETCH_MAX,
 } from "./constants"
+import { stepHover } from "./hover"
 import { clamp, smoothstep } from "./math"
 
 /** One card as the liquid sees it this frame, CSS px from the canvas top-left. */
@@ -24,10 +25,13 @@ export type CardSample = {
   offsetY: number
   hue: number
   hovered: boolean
+  /** Pointer over the card, same space as cx/cy; read when the hover starts. */
+  pointerX: number
+  pointerY: number
 }
 
 /** Per-card motion state that the DOM does not have. */
-export type Blob = Omit<CardSample, "hovered"> & {
+export type Blob = Omit<CardSample, "hovered" | "pointerX" | "pointerY"> & {
   vx: number
   vy: number
   vw: number
@@ -40,13 +44,15 @@ export type Blob = Omit<CardSample, "hovered"> & {
   strainVelocity: Strain
   /** Seconds since the entry started; negative while staggered, Infinity when done. */
   enter: number
+  wasHovered: boolean
   grow: number
   growVelocity: number
   seen: boolean
 }
 
-export const createBlob = (sample: CardSample): Blob => ({
+export const createBlob = ({ hovered, pointerX: _x, pointerY: _y, ...sample }: CardSample): Blob => ({
   ...sample,
+  wasHovered: hovered,
   vx: 0,
   vy: 0,
   vw: 0,
@@ -138,6 +144,7 @@ export const stepBlob = (blob: Blob, sample: CardSample, dt: number, teleport: b
     ? 0.05
     : 0.45)
   blob.hover += ((sample.hovered ? 1 : 0) - blob.hover) * ease(dt, 0.12)
+  stepHover(blob, sample, reducedMotion)
 
   if (reducedMotion) {
     blob.strain = [0, 0, 0]

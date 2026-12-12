@@ -40,3 +40,9 @@ export const MELT_DAMPING = 0.55
 
 /** Under reduced motion the surface still breathes, five times slower. */
 export const CALM_FLOW = 0.2
+
+// Hover: the card jiggles once when the pointer arrives and swells a little.
+/** Strain velocity kicked in along the pointer's direction on arrival. */
+export const HOVER_KICK = 1.4
+/** Extra half-size (CSS px) while hovered. */
+export const HOVER_SWELL = 3

@@ -21,6 +21,8 @@ export const sampleCards = (registry: CardRegistry, origin: Origin): CardSample[
       offsetY: handle.offsetY,
       hue: handle.hue,
       hovered: handle.hovered,
+      pointerX: handle.pointerX - origin.left,
+      pointerY: handle.pointerY - origin.top,
     })
   }
 

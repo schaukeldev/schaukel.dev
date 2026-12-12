@@ -3,6 +3,9 @@ export type CardHandle = {
   id: string
   element: HTMLElement | null
   hovered: boolean
+  /** Last pointer position over the card, client px. */
+  pointerX: number
+  pointerY: number
   /** Drag offset from the card's slot, CSS px. */
   offsetX: number
   offsetY: number
