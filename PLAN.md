@@ -40,7 +40,7 @@ The vgpu MCP server (`https://vgpu.sh/api/mcp`) is registered in `.mcp.json`.
 ## Home page
 
 1. **Header**: animated logo, locale toggle with flag emojis (🇩🇪 / 🇬🇧), link to the blog.
-2. **Background**: CRT Warp from Vue Bits (WebGL2, black phosphor on #111), fixed behind the page. Replaced the vgpu particle ocean, which was too eye-catching.
+2. **Background**: CRT Warp from Vue Bits (WebGL2, near-black phosphor on #050505), fixed behind the page. Replaced the vgpu particle ocean, which was too eye-catching.
 3. **Hero**: "Software mit Schwung" (DE) / "Software with Momentum" (EN).
 4. **Services**: draggable liquid-glass cards (vgpu `liquid-layout`), reordering animated with Anime.js instead of Motion.
    - Websites & Webshops
