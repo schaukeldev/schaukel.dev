@@ -5,7 +5,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <UPageSection
+  <HomePageSection
     id="team"
     :headline="t('team.eyebrow')"
     :title="t('team.title')"
@@ -17,5 +17,5 @@ const { t } = useI18n()
         :member="member"
       />
     </div>
-  </UPageSection>
+  </HomePageSection>
 </template>

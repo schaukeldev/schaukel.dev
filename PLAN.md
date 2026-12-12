@@ -97,6 +97,6 @@ shared/
 3. ✅ **Particle ocean**: port, tune performance, fallback.
 4. ✅ **Liquid-glass cards**: port, drag with Anime.js.
 5. ✅ **Holo cards**: runtime textures from photo and name, gyroscope.
-6. **Scrolling**: Anime.js scroll choreography across all sections.
+6. ✅ **Scrolling**: Anime.js scroll choreography across all sections.
 7. **Docker**: Bun-based multi-stage Dockerfile, `.dockerignore`, `.env.example` with SMTP variables.
 8. **Polish**: lint and typecheck, mobile and no-WebGPU checks, accessibility.

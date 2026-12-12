@@ -14,7 +14,7 @@ const content = computed(() => ({
 </script>
 
 <template>
-  <figure class="relative w-full max-w-xs">
+  <figure data-reveal class="relative w-full max-w-xs">
     <div v-if="holo !== 'unavailable'" class="aspect-3/4 w-full transition-opacity duration-700" :class="holo === 'ready' ? 'opacity-100' : 'opacity-0'">
       <GpuHoloCard :content="content" @ready="holo = 'ready'" @unavailable="holo = 'unavailable'" />
     </div>

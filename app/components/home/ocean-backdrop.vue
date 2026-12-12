@@ -1,15 +1,7 @@
 <script setup lang="ts">
 const state = ref<"loading" | "ready" | "unavailable">("loading")
 
-const { y } = useWindowScroll()
-const { height: viewportHeight } = useWindowSize()
-const scrollProgress = computed(() => {
-  if (!import.meta.client) return 0
-  const max = document.documentElement.scrollHeight - viewportHeight.value
-  return max > 0
-    ? y.value / max
-    : 0
-})
+const scrollProgress = useScrollProgress()
 </script>
 
 <template>

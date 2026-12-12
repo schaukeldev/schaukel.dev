@@ -8,6 +8,7 @@ const { t } = useI18n()
 
 <template>
   <UPageCard
+    data-reveal
     :icon="project.icon"
     :title="t(`projects.items.${project.id}.title`)"
     :description="t(`projects.items.${project.id}.description`)"

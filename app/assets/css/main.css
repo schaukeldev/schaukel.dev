@@ -114,3 +114,17 @@
     scroll-behavior: smooth;
   }
 }
+
+/* Hero elements wait hidden for their entrance; the delayed animation shows them anyway if scripts fail. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-hero] {
+    opacity: 0;
+    animation: hero-failsafe 0s 4s forwards;
+  }
+}
+
+@keyframes hero-failsafe {
+  to {
+    opacity: 1;
+  }
+}

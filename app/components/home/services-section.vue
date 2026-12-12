@@ -3,11 +3,11 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <UPageSection
+  <HomePageSection
     id="services"
     :headline="t('services.eyebrow')"
     :title="t('services.title')"
   >
     <HomeServicesGrid />
-  </UPageSection>
+  </HomePageSection>
 </template>
