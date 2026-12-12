@@ -33,7 +33,8 @@ uniform float uRoll;
 uniform float uTear;
 uniform float uGain;
 uniform vec4 uMagnet;
-uniform float uPurity;
+uniform vec3 uAccent;
+uniform float uAccentGain;
 out vec4 outColor;
 
 float hash(vec2 p) {
@@ -133,20 +134,16 @@ void main() {
   vec2 dp = (frag - uMagnet.xy) * vec2(aspect, 1.0);
   float fall = exp(-dot(dp, dp) / max(uMagnet.w * uMagnet.w, 0.0001));
   vec2 swirl = vec2(-dp.y, dp.x) / vec2(aspect, 1.0) * fall * uMagnet.z * 0.5;
-  vec3 spread = mix(vec3(0.85), vec3(1.0, 0.6, 0.2), uPurity);
 
   vec3 level = vec3(
-    beam(uv + swirl * spread.r + vec2(uShift, 0.0)),
-    beam(uv + swirl * spread.g),
-    beam(uv + swirl * spread.b - vec2(uShift, 0.0))
+    beam(uv + swirl * 0.85 + vec2(uShift, 0.0)),
+    beam(uv + swirl * 0.85),
+    beam(uv + swirl * 0.85 - vec2(uShift, 0.0))
   );
 
-  float turn = uTime * 0.35;
-  vec2 axis = vec2(cos(turn), sin(turn));
-  float lobe = dot(dp, axis) / max(uMagnet.w, 0.0001);
-  float side = dot(dp, vec2(-axis.y, axis.x)) / max(uMagnet.w, 0.0001);
-  vec3 purity = vec3(lobe, -0.35 * lobe + 0.6 * side, -lobe);
-  level *= 1.0 + uPurity * fall * uMagnet.z * 0.9 * purity;
+  // Schaukel: the pointer lights the picture in the accent colour instead of
+  // the original's RGB convergence error.
+  float accent = fall * uMagnet.z * uAccentGain;
 
   float glow = texture(uGlow, uv).r * uBloom;
   float hum = 1.0 - uInterference * 0.24 * smoothstep(0.2, 1.0, 0.5 + 0.5 * sin((frag.y - uTime * 0.09) * 6.2831853));
@@ -170,6 +167,7 @@ void main() {
     vec3 light = phosphor(cov) + uColor * glow * 0.5 * (1.0 - cov);
     vec3 excess = max(level - 1.1, 0.0);
     light += (1.0 - light) * (1.0 - exp(-excess * 0.6));
+    light += uAccent * accent * dot(cov, vec3(1.0 / 3.0));
     light = clamp(light, 0.0, 1.0);
     color = uBackground + light * (1.0 - uBackground);
     alpha = max(max(light.r, light.g), light.b);

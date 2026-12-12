@@ -50,7 +50,8 @@ const DISPLAY_UNIFORMS = [
   "uTear",
   "uGain",
   "uMagnet",
-  "uPurity",
+  "uAccent",
+  "uAccentGain",
 ] as const
 
 /** What changes per frame; everything else comes from CRT_LOOK. */
@@ -197,9 +198,8 @@ export const createPasses = (gl: WebGL2RenderingContext) => {
     gl.uniform1f(u.uGain!, 1)
     const [mx, my, strength] = input.magnet
     gl.uniform4f(u.uMagnet!, mx, 1 - my, strength * look.mouseStrength * 2, 0.24)
-    gl.uniform1f(u.uPurity!, look.mask > 0
-      ? 1
-      : 0)
+    gl.uniform3f(u.uAccent!, ...look.accent)
+    gl.uniform1f(u.uAccentGain!, look.accentGain)
     draw(null, input.width, input.height)
   }
 

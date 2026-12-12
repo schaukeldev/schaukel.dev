@@ -24,6 +24,9 @@ export const CRT_LOOK = {
   vignette: 0.3,
   brightness: 1,
   mouseStrength: 0.5,
+  /** The pointer lights the picture in the Schaukel yellow, this strongly. */
+  accent: [0.98, 0.8, 0.08],
+  accentGain: 0.15,
   maxDpr: 2,
   fps: 60,
 } as const
