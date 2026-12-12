@@ -1,8 +1,8 @@
 /** Look of the CRT backdrop: Vue Bits' CRT Warp with dark grey phosphor (the demo uses black, which barely shows). */
 export const CRT_LOOK = {
   /** Phosphor and tube colours, 0–1 RGB. */
-  ink: [0x18 / 255, 0x18 / 255, 0x18 / 255],
-  paper: [0x11 / 255, 0x11 / 255, 0x11 / 255],
+  ink: [0x08 / 255, 0x08 / 255, 0x08 / 255],
+  paper: [0x05 / 255, 0x05 / 255, 0x05 / 255],
   speed: 0.5,
   waveAmplitude: 0.3,
   waveFrequency: 2.5,
