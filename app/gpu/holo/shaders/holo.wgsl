@@ -31,7 +31,7 @@ const PHOTO_HALF = vec2f(0.44);
 const PHOTO_RADIUS = 0.07;
 // Foil starts this far outside the window.
 const FRAME_GAP = 0.035;
-// Logo tile size in card units.
+// Logo tile size in card units; pattern.ts draws its texture at the same aspect.
 const TILE = vec2f(0.15, 0.11);
 // How far (card units) the logos keep away from the lettering.
 const TEXT_CLEARANCE = 0.018;

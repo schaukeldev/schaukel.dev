@@ -1,5 +1,9 @@
-/** One tile of the foil pattern: a single Schaukel logo, as a coverage mask. */
-export const PATTERN_SIZE = 64
+/**
+ * One tile of the foil pattern: a single Schaukel logo, as a coverage mask.
+ * The tile has the same aspect as TILE in holo.wgsl (0.15 × 0.11 card units),
+ * so the logo keeps its true proportions on the card.
+ */
+export const PATTERN_SIZE = [64, 47] as const
 
 /** The Schaukel mark (see components/branding/logo.vue), in a 461 × 245 box. */
 const LOGO_PATHS = [
@@ -14,20 +18,22 @@ const LOGO_HEIGHT = 245
 const LOGO_SCALE = 0.62
 
 export const createLogoPattern = () => {
+  const [width, height] = PATTERN_SIZE
   const canvas = document.createElement("canvas")
-  canvas.width = PATTERN_SIZE
-  canvas.height = PATTERN_SIZE
+  canvas.width = width
+  canvas.height = height
   const ctx = canvas.getContext("2d", { willReadFrequently: true })!
 
-  const scale = PATTERN_SIZE * LOGO_SCALE / LOGO_WIDTH
-  ctx.translate((PATTERN_SIZE - LOGO_WIDTH * scale) / 2, (PATTERN_SIZE - LOGO_HEIGHT * scale) / 2)
+  // One uniform scale for both axes: no stretching.
+  const scale = width * LOGO_SCALE / LOGO_WIDTH
+  ctx.translate((width - LOGO_WIDTH * scale) / 2, (height - LOGO_HEIGHT * scale) / 2)
   ctx.scale(scale, scale)
   ctx.fillStyle = "#fff"
   for (const path of LOGO_PATHS) ctx.fill(new Path2D(path))
 
   // Keep the red channel only: an r8 mask.
-  const rgba = ctx.getImageData(0, 0, PATTERN_SIZE, PATTERN_SIZE).data
-  const mask = new Uint8Array(PATTERN_SIZE * PATTERN_SIZE)
+  const rgba = ctx.getImageData(0, 0, width, height).data
+  const mask = new Uint8Array(width * height)
   for (let i = 0; i < mask.length; i++) mask[i] = rgba[i * 4]!
   return mask
 }

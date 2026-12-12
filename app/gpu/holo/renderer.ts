@@ -97,12 +97,12 @@ export const createHoloRenderer = ({ gpu, canvas, content, reducedMotion }: Holo
     })
     logo = texture(gpu, {
       kind: "2d",
-      size: [PATTERN_SIZE, PATTERN_SIZE],
+      size: PATTERN_SIZE,
       format: "r8unorm",
       usage: ["texture_binding", "copy_dst"],
       label: "holo-logo",
     })
-    gpu.gpu.queue.writeTexture({ texture: logo.gpu }, createLogoPattern(), { bytesPerRow: PATTERN_SIZE }, [PATTERN_SIZE, PATTERN_SIZE, 1])
+    gpu.gpu.queue.writeTexture({ texture: logo.gpu }, createLogoPattern(), { bytesPerRow: PATTERN_SIZE[0] }, [...PATTERN_SIZE, 1])
     const created = effect(gpu, holoWgsl, {
       label: "holo-card",
       set: {
