@@ -41,7 +41,7 @@ The vgpu MCP server (`https://vgpu.sh/api/mcp`) is registered in `.mcp.json`.
 
 1. **Header**: animated logo, locale toggle with flag emojis (🇩🇪 / 🇬🇧), link to the blog.
 2. **Background**: vgpu "Particles ocean" (`fft-ocean`), fixed behind the page, driven by scroll.
-3. **Hero**: "Swing into success".
+3. **Hero**: "Software mit Schwung" (DE) / "Software with Momentum" (EN).
 4. **Services**: draggable liquid-glass cards (vgpu `liquid-layout`), reordering animated with Anime.js instead of Motion.
    - Websites & Webshops
    - Apps

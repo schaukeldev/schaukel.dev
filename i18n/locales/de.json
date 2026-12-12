@@ -9,7 +9,7 @@
     "menu": "Menü"
   },
   "hero": {
-    "claim": "Swing into success",
+    "claim": "Software mit Schwung",
     "lead": "IT-Lösungen von Schaukel. Websites, Apps, Hosting und alles dazwischen.",
     "cta": "Kontakt aufnehmen",
     "scroll": "Nach unten scrollen"
@@ -57,6 +57,12 @@
         "title": "Chestsort",
         "description": "iOS-App. Behalte den Überblick über deine Sachen."
       }
+    },
+    "invite": {
+      "title": "Dein Projekt?",
+      "description": "Die nächste Kachel gehört vielleicht schon dir. Lass uns reden. ❤️",
+      "status": "Bald",
+      "cta": "Schreib uns"
     }
   },
   "team": {

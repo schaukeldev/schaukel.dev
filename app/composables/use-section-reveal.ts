@@ -1,5 +1,5 @@
-import type { ScrollObserver, Timeline } from "animejs"
-import { createTimeline, onScroll, scrambleText, stagger, utils } from "animejs"
+import type { Timeline } from "animejs"
+import { createTimeline, scrambleText, stagger, utils } from "animejs"
 import { prefersReducedMotion, RISE, SCRAMBLE_CHARS, SURFACE } from "~/motion/presets"
 
 /**
@@ -9,7 +9,7 @@ import { prefersReducedMotion, RISE, SCRAMBLE_CHARS, SURFACE } from "~/motion/pr
  */
 export const useSectionReveal = (target: MaybeRefOrGetter<HTMLElement | null | undefined>) => {
   let timeline: Timeline | undefined
-  let observer: ScrollObserver | undefined
+  let observer: IntersectionObserver | undefined
 
   onMounted(() => {
     const root = toValue(target)
@@ -29,8 +29,7 @@ export const useSectionReveal = (target: MaybeRefOrGetter<HTMLElement | null | u
     utils.set(words, { y: "110%" })
     utils.set(blocks, { opacity: 0 })
 
-    observer = onScroll({ target: root, enter: "85% top", repeat: false })
-    timeline = createTimeline({ autoplay: observer })
+    timeline = createTimeline({ autoplay: false })
       .add(eyebrows, {
         opacity: [0, 1],
         duration: 300,
@@ -47,10 +46,20 @@ export const useSectionReveal = (target: MaybeRefOrGetter<HTMLElement | null | u
         ...SURFACE,
         delay: stagger(120),
       }, 380)
+
+    // An IntersectionObserver, unlike Anime.js' onScroll, also fires when the
+    // page jumps straight to a section (anchor links, reloads mid-page).
+    const played = timeline
+    observer = new IntersectionObserver((entries) => {
+      if (!entries.some(entry => entry.isIntersecting)) return
+      played.play()
+      observer?.disconnect()
+    }, { rootMargin: "0px 0px -15% 0px" })
+    observer.observe(root)
   })
 
   onBeforeUnmount(() => {
-    observer?.revert()
+    observer?.disconnect()
     timeline?.revert()
   })
 }

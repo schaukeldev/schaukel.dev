@@ -1,13 +1,14 @@
 // Holographic team card, after the vgpu holographic-card example: a matte
 // graphite card whose foil only shows in the grazing light of the pointer.
 // Schaukel's version:
-// - the foil is a brick pattern of small Schaukel logos, each tile with its own
-//   groove direction so the logos flash in different colours;
+// - the foil is a brick pattern of small Schaukel logos in the accent gold, each
+//   tile with its own groove direction so the logos flash at different moments;
 // - the photo sits in a rounded square window; artwork (rgb = photo, a = lettering)
 //   is drawn at runtime from the member's photo and name;
 // - the background is transparent (premultiplied alpha) so the page shows through.
 
-import { diffraction, grain, pearlColor } from "./optics.wgsl";
+import { goldSheen, toGold } from "./gold.wgsl";
+import { diffraction, grain } from "./optics.wgsl";
 import { hash2, roundedBox, stroke } from "./shapes.wgsl";
 
 struct Params {
@@ -124,21 +125,21 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
   // Logo foil: faint at rest, revealed and coloured by the light.
   let mark = logoPattern(p);
   let pearlPhase = dot(lightAndView, vec2f(0.48, -0.32)) + p.y * 0.32;
-  let tilePearl = pearlColor(pearlPhase + dot(mark.across, lightAndView) * 0.4);
+  let tilePearl = goldSheen(pearlPhase + dot(mark.across, lightAndView) * 0.4);
   let reveal = 0.05 + hover * (0.1 + 0.3 * spotlight + light * 1.3);
-  let logoFoil = vec3f(0.12, 0.14, 0.18) + tilePearl * 0.65 + diffraction(mark.across, lightAndView, 1.5) * illumination * 0.15;
+  let logoFoil = vec3f(0.12, 0.14, 0.18) + tilePearl * 0.65 + toGold(diffraction(mark.across, lightAndView, 1.5)) * illumination * 0.15;
   color += mark.coverage * foilField * logoFoil * reveal * 0.8;
 
   // Sheen, glint and sparkle over the whole card, the photo included.
-  let pearl = pearlColor(pearlPhase);
+  let pearl = goldSheen(pearlPhase);
   color += pearl * light * (0.24 * foilField + 0.1 * inside);
-  color += (pearl * 0.5 + vec3f(0.5)) * glint * spotlight * hover * (0.12 * foilField + 0.06 * inside);
+  color += (pearl * 0.6 + vec3f(0.4, 0.36, 0.28)) * glint * spotlight * hover * (0.12 * foilField + 0.06 * inside);
   color += pearl * pow(max(noise + 0.5, 0.0), 24.0) * glint * spotlight * hover * 0.22;
 
   // Frame: an always-visible outline round the window and a foil line outside it.
   color = mix(color, vec3f(0.29, 0.32, 0.36) + TINT * light * 0.16, stroke(window, 0.0012, aa * 0.65));
   let radial = normalize(p - PHOTO_CENTER + vec2f(1e-4));
-  let frameTint = pearl * 0.8 + vec3f(0.2) + diffraction(radial, lightAndView, 1.65) * illumination * 0.15;
+  let frameTint = pearl * 0.9 + vec3f(0.12, 0.1, 0.06) + toGold(diffraction(radial, lightAndView, 1.65)) * illumination * 0.15;
   color += stroke(window - FRAME_GAP * 0.6, 0.0007, aa * 0.5) * frameTint * hover * (0.12 + light * 0.5);
 
   // Lettering and rim.

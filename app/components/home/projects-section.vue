@@ -10,12 +10,13 @@ const { t } = useI18n()
     :headline="t('projects.eyebrow')"
     :title="t('projects.title')"
   >
-    <UPageColumns class="md:columns-2 lg:columns-2">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       <HomeProjectCard
         v-for="project in projects"
         :key="project.id"
         :project="project"
       />
-    </UPageColumns>
+      <HomeProjectInviteCard />
+    </div>
   </HomePageSection>
 </template>
