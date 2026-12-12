@@ -46,9 +46,9 @@ defineExpose({ element: root })
     ref="root"
     tabindex="0"
     :data-card="service.id"
-    class="service-card relative flex flex-col gap-3 p-6 rounded-[18px] select-none touch-pan-y [-webkit-touch-callout:none] outline-none cursor-grab focus-visible:ring-2 focus-visible:ring-primary"
+    class="service-card relative flex flex-col gap-3 p-6 select-none touch-pan-y [-webkit-touch-callout:none] outline-none cursor-grab focus-visible:ring-2 focus-visible:ring-primary"
     :class="[
-      glass ? 'bg-transparent' : 'bg-elevated/70 backdrop-blur-md border border-default',
+      glass ? 'bg-transparent' : 'bg-default/85 backdrop-blur-md border border-default',
       dragging ? 'cursor-grabbing z-20 backdrop-blur-sm' : 'z-10',
     ]"
     @pointerenter="onPointer($event, true)"

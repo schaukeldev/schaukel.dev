@@ -1,5 +1,5 @@
 // Shades the liquid as transparent smoked glass over whatever lies behind the
-// canvas (the particle ocean). Output is premultiplied alpha:
+// canvas (the CRT backdrop). Output is premultiplied alpha:
 // - inside: a dark tinted body so text stays readable, plus rim light;
 // - outside: a soft drop shadow.
 // The field comes from field.wgsl (r = distance in CSS px, b = hue, a = energy).
@@ -23,8 +23,8 @@ struct Shade {
 
 // Smoked body: colour (linear) and opacity at rest and at full energy.
 const BODY = vec3f(0.012, 0.011, 0.016);
-const BODY_ALPHA = 0.55;
-const BODY_ALPHA_ACTIVE = 0.7;
+const BODY_ALPHA = 0.88;
+const BODY_ALPHA_ACTIVE = 0.94;
 // Brand accent (yellow) that warms the glass while it moves or is hovered.
 const ACCENT = vec3f(1.0, 0.78, 0.12);
 const NEUTRAL = vec3f(0.8, 0.82, 0.9);

@@ -5,7 +5,6 @@ import { effect, frameLoop, sampler, surface, texture } from "vgpu"
 import { createLoopClock } from "../shared/loop-clock"
 import { ARTWORK_SIZE, createArtwork } from "./artwork"
 import { createHoloState } from "./input"
-import { createLogoPattern, PATTERN_SIZE } from "./pattern"
 import { listenToPointer } from "./pointer"
 import holoWgsl from "./shaders/holo.wgsl"
 
@@ -33,7 +32,6 @@ export const createHoloRenderer = ({ gpu, canvas, content, reducedMotion }: Holo
   let disposed = false
   let output: Surface | undefined
   let artwork: Texture | undefined
-  let logo: Texture | undefined
   let shader: Effect | undefined
   let loop: FrameLoopHandle | undefined
   let idle = 0
@@ -95,14 +93,6 @@ export const createHoloRenderer = ({ gpu, canvas, content, reducedMotion }: Holo
       usage: ["texture_binding", "copy_dst"],
       label: "holo-artwork",
     })
-    logo = texture(gpu, {
-      kind: "2d",
-      size: PATTERN_SIZE,
-      format: "r8unorm",
-      usage: ["texture_binding", "copy_dst"],
-      label: "holo-logo",
-    })
-    gpu.gpu.queue.writeTexture({ texture: logo.gpu }, createLogoPattern(), { bytesPerRow: PATTERN_SIZE[0] }, [...PATTERN_SIZE, 1])
     const created = effect(gpu, holoWgsl, {
       label: "holo-card",
       set: {
@@ -113,7 +103,6 @@ export const createHoloRenderer = ({ gpu, canvas, content, reducedMotion }: Holo
           hover: 0,
         },
         artwork,
-        logo,
         linear: sampler(gpu, { minFilter: "linear", magFilter: "linear" }),
       },
     })
@@ -149,7 +138,6 @@ export const createHoloRenderer = ({ gpu, canvas, content, reducedMotion }: Holo
     unsubscribeResize?.()
     stopPointer?.()
     artwork?.destroy()
-    logo?.destroy()
     output?.dispose()
   }
 

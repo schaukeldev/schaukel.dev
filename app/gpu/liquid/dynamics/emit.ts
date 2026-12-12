@@ -15,7 +15,7 @@ import {
   MELT_SHRINK,
   REACH_SIZE,
 } from "./constants"
-import { clamp, cornerRadius, opening, smoothstep } from "./math"
+import { CARD_CORNER, clamp, opening, smoothstep } from "./math"
 
 type EmitOptions = {
   writer: PrimWriter
@@ -74,7 +74,7 @@ const emitEntering = (blob: Blob, corner: number, k: number, energy: number, dt:
 
 /** Writes one card's liquid body: lagging, stretched and rounded by its motion. */
 export const emitBlob = (blob: Blob, dt: number, options: EmitOptions) => {
-  const corner = cornerRadius(2 * blob.hw, 2 * blob.hh)
+  const corner = CARD_CORNER
   const energy = Math.max(blob.energy, blob.hover * 0.55)
   const k = mergeRadius(blob)
 

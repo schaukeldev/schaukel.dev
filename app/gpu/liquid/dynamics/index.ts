@@ -2,7 +2,7 @@ import type { Blob, CardSample } from "./blob"
 import { createBlob, stepBlob } from "./blob"
 import { CALM_FLOW, ENTER_STAGGER } from "./constants"
 import { emitBlob } from "./emit"
-import { clamp, cornerRadius } from "./math"
+import { CARD_CORNER, clamp } from "./math"
 import { createPrimWriter } from "./prims"
 
 export type { CardSample } from "./blob"
@@ -60,17 +60,13 @@ export const createDynamics = (options: DynamicsOptions) => {
     }
 
     writer.reset()
-    let minCorner = Number.POSITIVE_INFINITY
-    for (const blob of blobs.values()) {
-      minCorner = Math.min(minCorner, cornerRadius(2 * blob.hw, 2 * blob.hh))
-      emitBlob(blob, step, { writer, ...options })
-    }
+    for (const blob of blobs.values()) emitBlob(blob, step, { writer, ...options })
 
     return {
       data: writer.data,
       count: writer.count,
       flow,
-      minCorner,
+      minCorner: CARD_CORNER,
     }
   }
 

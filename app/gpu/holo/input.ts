@@ -39,10 +39,10 @@ export const createHoloState = () => {
     const clampUnit = (value: number) => Math.max(-1, Math.min(1, value))
     const tiltX = calm
       ? 0
-      : clampUnit(target.x) * 0.16 * target.hover
+      : clampUnit(target.x) * 0.08 * target.hover
     const tiltY = calm
       ? 0
-      : -clampUnit(target.y) * 0.12 * target.hover
+      : -clampUnit(target.y) * 0.06 * target.hover
     const blend = calm
       ? 1
       : 1 - Math.exp(-10 * Math.min(dt, 0.1))

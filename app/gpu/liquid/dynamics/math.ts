@@ -7,9 +7,11 @@ export const smoothstep = (edge0: number, edge1: number, value: number) => {
   return t * t * (3 - 2 * t)
 }
 
-/** Corner radius (CSS px) of a card; the DOM card and the liquid share it. */
-export const cornerRadius = (width: number, height: number) =>
-  Math.round(Math.min(22, Math.max(10, Math.min(width, height) * 0.09)))
+/**
+ * Corner radius (CSS px) of a card at rest; the DOM card and the liquid share it.
+ * Square, like the site's buttons (`--ui-radius: 0`); cards only round off while they melt.
+ */
+export const CARD_CORNER = 0
 
 /** FNV-1a: a stable seed per card id. */
 export const hashString = (text: string) => {
