@@ -17,11 +17,11 @@ const switchLocalePath = useSwitchLocalePath()
       :locale="false"
       :aria-label="item.name"
       :aria-current="item.code === locale ? 'true' : undefined"
-      :variant="item.code === locale ? 'soft' : 'ghost'"
+      variant="ghost"
       color="neutral"
       size="sm"
       class="text-lg leading-none"
-      :class="{ 'opacity-50 hover:opacity-100': item.code !== locale }"
+      :class="{ 'opacity-40 grayscale hover:opacity-100 hover:grayscale-0': item.code !== locale }"
     >
       {{ flags[item.code] }}
     </UButton>

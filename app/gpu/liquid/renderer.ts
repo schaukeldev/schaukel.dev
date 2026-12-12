@@ -3,15 +3,13 @@ import type { CardRegistry } from "./cards"
 import type { LiquidPipeline } from "./pipeline"
 import { frameLoop, surface } from "vgpu"
 import { createDynamics } from "./dynamics"
-import { createPointerLight } from "./light"
+import { createAmbientLight } from "./light"
 import { createLiquidPipeline } from "./pipeline"
 import { sampleCards } from "./sample"
 
 export type LiquidRendererOptions = {
   gpu: Gpu
   canvas: HTMLCanvasElement
-  /** Receives pointer input for the light; usually the section around the cards. */
-  container: HTMLElement
   registry: CardRegistry
   reducedMotion: boolean
 }
@@ -26,9 +24,9 @@ export type LiquidRenderer = {
 const MAX_DT = 0.05
 
 export const createLiquidRenderer = (options: LiquidRendererOptions): LiquidRenderer => {
-  const { gpu, canvas, container, registry, reducedMotion } = options
+  const { gpu, canvas, registry, reducedMotion } = options
   const dynamics = createDynamics({ smoothness: 1, reducedMotion })
-  const light = createPointerLight()
+  const light = createAmbientLight()
 
   let disposed = false
   let active = false
@@ -39,9 +37,6 @@ export const createLiquidRenderer = (options: LiquidRendererOptions): LiquidRend
   let origin = { left: 0, top: 0, width: 0, height: 0 }
   let lastTime = 0
   let time = 0
-
-  const onPointerMove = (event: PointerEvent) => light.point(event.clientX - origin.left, event.clientY - origin.top)
-  const onPointerLeave = () => light.leave()
 
   const render = (current: Frame, now: number) => {
     if (!output || !pipeline) return
@@ -63,7 +58,7 @@ export const createLiquidRenderer = (options: LiquidRendererOptions): LiquidRend
     if (origin.width < 1 || origin.height < 1) return
 
     const liquid = dynamics.update(sampleCards(registry, origin), dt, [origin.width, origin.height], resized)
-    pipeline.update(liquid, light.update(dt, time, origin.width, origin.height, reducedMotion))
+    pipeline.update(liquid, light.update(time, origin.width, origin.height, reducedMotion))
     pipeline.encode(current, output)
   }
 
@@ -89,8 +84,6 @@ export const createLiquidRenderer = (options: LiquidRendererOptions): LiquidRend
 
     pipeline = created
     unsubscribeResize = output.onResize(({ width, height, dpr }) => created.resize([width, height], dpr))
-    container.addEventListener("pointermove", onPointerMove)
-    container.addEventListener("pointerleave", onPointerLeave)
     if (active) start()
   }
 
@@ -99,8 +92,6 @@ export const createLiquidRenderer = (options: LiquidRendererOptions): LiquidRend
     disposed = true
     stop()
     unsubscribeResize?.()
-    container.removeEventListener("pointermove", onPointerMove)
-    container.removeEventListener("pointerleave", onPointerLeave)
     pipeline?.dispose()
     output?.dispose()
   }

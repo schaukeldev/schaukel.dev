@@ -12,7 +12,9 @@ const { t } = useI18n()
     :icon="project.icon"
     :title="t(`projects.items.${project.id}.title`)"
     :description="t(`projects.items.${project.id}.description`)"
-    variant="subtle"
+    variant="outline"
+    class="bg-default/85 backdrop-blur-md"
+    :ui="{ title: 'text-lg', description: 'text-toned' }"
   >
     <template #footer>
       <div class="flex flex-wrap gap-2">

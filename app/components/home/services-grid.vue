@@ -43,7 +43,6 @@ const bindCard = (id: string, card: unknown) => {
     <div v-if="container && glass !== 'unavailable'" class="absolute -inset-10 pointer-events-none">
       <GpuLiquidCanvas
         :registry="registry"
-        :container="container"
         @ready="glass = 'ready'"
         @unavailable="glass = 'unavailable'"
       />

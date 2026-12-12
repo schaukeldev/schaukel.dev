@@ -10,7 +10,7 @@ import { bezelLight, rimAt } from "./glass-light.wgsl";
 struct Shade {
   viewport: vec2f,
   fieldTexel: vec2f,
-  // Pointer light in CSS px; z is its height above the glass.
+  // Key light in CSS px; z is its height above the glass.
   light: vec3f,
   dpr: f32,
   // Bezel width, CSS px; kept under every corner radius.
@@ -28,8 +28,8 @@ const BODY_ALPHA_ACTIVE = 0.7;
 // Brand accent (yellow) that warms the glass while it moves or is hovered.
 const ACCENT = vec3f(1.0, 0.78, 0.12);
 const NEUTRAL = vec3f(0.8, 0.82, 0.9);
-// Sheen around the pointer light, and how far it reaches (CSS px).
-const SHEEN = vec3f(0.05, 0.05, 0.056);
+// Faint sheen around the drifting light, and how far it reaches (CSS px).
+const SHEEN = vec3f(0.012, 0.012, 0.014);
 const SHEEN_REACH = 520.0;
 // Drop shadow: offset and falloff (CSS px), strength.
 const SHADOW_OFFSET = vec2f(4.0, 14.0);
@@ -85,7 +85,7 @@ fn toDisplay(hdr: vec3f) -> vec3f {
   if (-d < shade.lens + 2.0) {
     let rim = rimAt(d, gradientAt(uv));
     let facing = pow(max(dot(rim.normal, lightDir), 0.0), 4.0);
-    let gain = (1.0 + 0.4 * facing) * (1.0 + 0.4 * energy);
+    let gain = (1.0 + 0.15 * facing) * (1.0 + 0.3 * energy);
     light += bezelLight(rim, lightDir, shade.lens, shade.dpr, gain, tint);
   }
 

@@ -5,7 +5,6 @@ import type { LiquidRenderer } from "~/gpu/liquid/renderer"
 const props = defineProps<{
   registry: CardRegistry
   /** Receives pointer input for the light. */
-  container: HTMLElement
 }>()
 
 const emit = defineEmits<{
@@ -35,7 +34,6 @@ onMounted(async () => {
   renderer = createLiquidRenderer({
     gpu,
     canvas: canvas.value,
-    container: props.container,
     registry: props.registry,
     reducedMotion: reducedMotion.value === "reduce",
   })

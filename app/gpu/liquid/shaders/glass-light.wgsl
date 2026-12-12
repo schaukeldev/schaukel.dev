@@ -7,10 +7,10 @@
 const FRESNEL_WIDTH = 4.0;
 const ENVIRONMENT = vec3f(0.06, 0.062, 0.075);
 // Soft glow on the lit bevel, and how tightly it gathers toward the light.
-const SOFT_LIGHT = vec3f(0.22, 0.22, 0.24);
+const SOFT_LIGHT = vec3f(0.035, 0.035, 0.04);
 const SOFT_FOCUS = 3.0;
 // The rim hairline where it faces the light.
-const LINE = vec3f(0.9, 0.92, 1.0);
+const LINE = vec3f(0.3, 0.31, 0.34);
 
 export struct Rim {
   // Depth inside the edge, CSS px (negative outside).
@@ -46,6 +46,6 @@ export fn bezelLight(rim: Rim, toLight: vec2f, lens: f32, dpr: f32, gain: f32, a
   let w = max(0.55, 1.0 / dpr);
   let u = max(s - 0.6, 0.0) / w;
   let line = exp(-u * u) * rim.strength;
-  let along = 0.08 + 0.92 * pow(lit, 3.0) + 0.24 * pow(away, 4.0);
+  let along = 0.25 + 0.35 * pow(lit, 3.0) + 0.1 * pow(away, 4.0);
   return colour + mix(LINE, accent, 0.5) * line * along * gain;
 }
