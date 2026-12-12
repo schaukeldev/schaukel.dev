@@ -5,6 +5,15 @@
 
 @theme static {
   --font-sans: "Albert Sans", sans-serif;
+  /* Page colour = the CRT tube (app/gpu/crt/settings.ts `paper`). */
+  --color-backdrop: #050505;
+}
+
+/* The page itself is the backdrop colour, so overscroll, browser bars and
+   safe areas on phones never show Nuxt UI's lighter default background. */
+html,
+body {
+  background-color: var(--color-backdrop);
 }
 
 :root {

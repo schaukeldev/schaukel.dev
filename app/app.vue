@@ -23,6 +23,8 @@ useHead({
   },
   meta: [
     { name: "apple-mobile-web-app-title", content: "SCHAUKEL" },
+    // Browser chrome on phones in the page colour (--color-backdrop).
+    { name: "theme-color", content: "#050505" },
   ],
   link: [
     {

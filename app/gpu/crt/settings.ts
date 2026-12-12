@@ -2,6 +2,7 @@
 export const CRT_LOOK = {
   /** Phosphor and tube colours, 0–1 RGB. */
   ink: [0x08 / 255, 0x08 / 255, 0x08 / 255],
+  /** Matches `--color-backdrop` in main.css. */
   paper: [0x05 / 255, 0x05 / 255, 0x05 / 255],
   speed: 0.5,
   waveAmplitude: 0.3,
