@@ -51,7 +51,7 @@ The vgpu MCP server (`https://vgpu.sh/api/mcp`) is registered in `.mcp.json`.
 5. **Projects**
    - **C4**: gym software. Controls locker access and more. (WIP)
    - **Chestsort**: iOS app. Keep track of your stuff. (WIP)
-6. **Team**: vgpu holographic cards (`holographic-card`) for Paul Oellers and Oskar Sommer, placeholder photos for now.
+6. **Team**: vgpu holographic cards (`holographic-card`) for Paul Oellers and Oskar Sommer, with their photos.
 7. **Contact**: form with email and message. A server route sends it via SMTP. Honeypot field and rate limit against spam.
 8. **Footer**: imprint and privacy policy (placeholder text).
 

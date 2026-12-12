@@ -9,6 +9,8 @@ const FONT = "\"Albert Sans\", sans-serif"
 
 export type ArtworkContent = {
   photo: string
+  /** Used when `photo` fails to load. */
+  photoFallback?: string
   name: string
   role: string
   /** Small label in the top-left corner. */
@@ -74,7 +76,10 @@ const drawLettering = (ctx: CanvasRenderingContext2D, content: ArtworkContent) =
 /** RGBA pixels: rgb = photo inside the window, a = lettering coverage. */
 export const createArtwork = async (content: ArtworkContent) => {
   const [image] = await Promise.all([
-    loadImage(content.photo),
+    loadImage(content.photo).catch((error: unknown) => {
+      if (!content.photoFallback) throw error
+      return loadImage(content.photoFallback)
+    }),
     document.fonts.load(`700 84px ${FONT}`),
     document.fonts.load(`500 36px ${FONT}`),
   ])

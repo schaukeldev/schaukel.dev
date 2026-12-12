@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import type { TeamMember } from "~/data/team"
+import { PHOTO_PLACEHOLDER } from "~/data/team"
 
 const props = defineProps<{ member: TeamMember }>()
 
 const { t } = useI18n()
+// The plain image swaps to the placeholder when the photo is missing.
+const image = ref(props.member.image)
 const holo = ref<"loading" | "ready" | "unavailable">("loading")
 const content = computed(() => ({
   photo: props.member.image,
+  photoFallback: PHOTO_PLACEHOLDER,
   name: props.member.name,
   role: t("team.role"),
   label: "Schaukel",
@@ -21,11 +25,12 @@ const content = computed(() => ({
 
     <div v-if="holo !== 'ready'" :class="holo === 'loading' ? 'absolute inset-0 invisible' : ''">
       <NuxtImg
-        :src="member.image"
+        :src="image"
         :alt="member.name"
         width="400"
         height="500"
         class="aspect-4/5 w-full object-cover border border-default"
+        @error="image = PHOTO_PLACEHOLDER"
       />
     </div>
 
