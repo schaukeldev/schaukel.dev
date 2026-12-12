@@ -1,9 +1,12 @@
 import type { Effect, FrameLoopHandle, Gpu, Surface, Texture } from "vgpu"
 import type { ArtworkContent } from "./artwork"
 import type { HoloTarget } from "./input"
-import { clock, effect, frameLoop, sampler, surface, texture } from "vgpu"
+import { effect, frameLoop, sampler, surface, texture } from "vgpu"
+import { createLoopClock } from "../shared/loop-clock"
 import { ARTWORK_SIZE, createArtwork } from "./artwork"
-import { createHoloState, pointerTarget } from "./input"
+import { createHoloState } from "./input"
+import { createLogoPattern, PATTERN_SIZE } from "./pattern"
+import { listenToPointer } from "./pointer"
 import holoWgsl from "./shaders/holo.wgsl"
 
 export type HoloRendererOptions = {
@@ -30,19 +33,21 @@ export const createHoloRenderer = ({ gpu, canvas, content, reducedMotion }: Holo
   let disposed = false
   let output: Surface | undefined
   let artwork: Texture | undefined
+  let logo: Texture | undefined
   let shader: Effect | undefined
   let loop: FrameLoopHandle | undefined
   let idle = 0
   let unsubscribeResize: (() => void) | undefined
+  let stopPointer: (() => void) | undefined
 
   const wake = () => {
     idle = 0
     if (loop || !shader || !output || disposed) return
-    const time = clock(gpu)
+    const time = createLoopClock()
     const card = shader
     const out = output
     loop = frameLoop(gpu, (frame) => {
-      const settled = holo.step(target, time.deltaTime, reducedMotion)
+      const settled = holo.step(target, time.tick(), reducedMotion)
       const { tiltX, tiltY, lightX, lightY, hover } = holo.state
       card.set({
         params: {
@@ -69,13 +74,7 @@ export const createHoloRenderer = ({ gpu, canvas, content, reducedMotion }: Holo
     target = next
     wake()
   }
-  const onPointer = (event: PointerEvent) => {
-    if (event.isPrimary) setTarget(pointerTarget(canvas, event.clientX, event.clientY))
-  }
   const onLeave = () => setTarget({ ...target, hover: 0 })
-  const onUp = (event: PointerEvent) => {
-    if (event.pointerType !== "mouse") onLeave()
-  }
 
   const setContent = async (next: ArtworkContent) => {
     const pixels = await createArtwork(next)
@@ -96,6 +95,14 @@ export const createHoloRenderer = ({ gpu, canvas, content, reducedMotion }: Holo
       usage: ["texture_binding", "copy_dst"],
       label: "holo-artwork",
     })
+    logo = texture(gpu, {
+      kind: "2d",
+      size: [PATTERN_SIZE, PATTERN_SIZE],
+      format: "r8unorm",
+      usage: ["texture_binding", "copy_dst"],
+      label: "holo-logo",
+    })
+    gpu.gpu.queue.writeTexture({ texture: logo.gpu }, createLogoPattern(), { bytesPerRow: PATTERN_SIZE }, [PATTERN_SIZE, PATTERN_SIZE, 1])
     const created = effect(gpu, holoWgsl, {
       label: "holo-card",
       set: {
@@ -106,6 +113,7 @@ export const createHoloRenderer = ({ gpu, canvas, content, reducedMotion }: Holo
           hover: 0,
         },
         artwork,
+        logo,
         linear: sampler(gpu, { minFilter: "linear", magFilter: "linear" }),
       },
     })
@@ -125,10 +133,12 @@ export const createHoloRenderer = ({ gpu, canvas, content, reducedMotion }: Holo
       })
       wake()
     })
-    for (const type of ["pointermove", "pointerdown"] as const) canvas.addEventListener(type, onPointer, { passive: true })
-    canvas.addEventListener("pointerleave", onLeave)
-    canvas.addEventListener("pointercancel", onLeave)
-    canvas.addEventListener("pointerup", onUp)
+    stopPointer = listenToPointer({
+      canvas,
+      isLit: () => target.hover > 0 || holo.state.hover > 0.001,
+      onTarget: setTarget,
+      onLeave,
+    })
     wake()
   }
 
@@ -137,11 +147,9 @@ export const createHoloRenderer = ({ gpu, canvas, content, reducedMotion }: Holo
     disposed = true
     loop?.stop()
     unsubscribeResize?.()
-    for (const type of ["pointermove", "pointerdown"] as const) canvas.removeEventListener(type, onPointer)
-    canvas.removeEventListener("pointerleave", onLeave)
-    canvas.removeEventListener("pointercancel", onLeave)
-    canvas.removeEventListener("pointerup", onUp)
+    stopPointer?.()
     artwork?.destroy()
+    logo?.destroy()
     output?.dispose()
   }
 

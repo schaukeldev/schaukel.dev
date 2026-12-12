@@ -3,7 +3,8 @@ export const ARTWORK_SIZE = [1024, 1456] as const
 
 /** Card space (shader `p`) spans ±0.64 × ±0.91. */
 const CARD = [1.28, 1.82] as const
-const TRIANGLE_HALF_WIDTH = 0.38
+/** Photo window in card units; holo.wgsl uses the same values. */
+export const PHOTO = { centerY: -0.16, half: 0.44, radius: 0.07 } as const
 const FONT = "\"Albert Sans\", sans-serif"
 
 export type ArtworkContent = {
@@ -34,26 +35,22 @@ const createContext = () => {
   return canvas.getContext("2d", { willReadFrequently: true })!
 }
 
-/** The photo, cropped to cover the engraved triangle and clipped to it. */
+/** The photo, cropped to cover the rounded photo window and clipped to it. */
 const drawPhoto = (ctx: CanvasRenderingContext2D, image: HTMLImageElement) => {
-  const height = TRIANGLE_HALF_WIDTH * Math.sqrt(3)
-  const top = toCanvas(0, -height * (2 / 3))
-  const left = toCanvas(-TRIANGLE_HALF_WIDTH, height / 3)
-  const right = toCanvas(TRIANGLE_HALF_WIDTH, height / 3)
+  const [left, top] = toCanvas(-PHOTO.half, PHOTO.centerY - PHOTO.half)
+  const [right, bottom] = toCanvas(PHOTO.half, PHOTO.centerY + PHOTO.half)
+  const width = right - left
+  const height = bottom - top
+  const radius = PHOTO.radius / CARD[0] * ARTWORK_SIZE[0]
 
   ctx.beginPath()
-  ctx.moveTo(...top)
-  ctx.lineTo(...left)
-  ctx.lineTo(...right)
-  ctx.closePath()
+  ctx.roundRect(left, top, width, height, radius)
   ctx.clip()
 
-  const boxWidth = right[0] - left[0]
-  const boxHeight = left[1] - top[1]
-  const scale = Math.max(boxWidth / image.naturalWidth, boxHeight / image.naturalHeight)
-  const width = image.naturalWidth * scale
+  const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight)
+  const drawWidth = image.naturalWidth * scale
   const drawHeight = image.naturalHeight * scale
-  ctx.drawImage(image, left[0] + (boxWidth - width) / 2, top[1] + (boxHeight - drawHeight) / 2, width, drawHeight)
+  ctx.drawImage(image, left + (width - drawWidth) / 2, top + (height - drawHeight) / 2, drawWidth, drawHeight)
 }
 
 const drawLettering = (ctx: CanvasRenderingContext2D, content: ArtworkContent) => {
@@ -74,7 +71,7 @@ const drawLettering = (ctx: CanvasRenderingContext2D, content: ArtworkContent) =
   ctx.fillText(content.role.toUpperCase(), x, toCanvas(0, 0.6)[1])
 }
 
-/** RGBA pixels: rgb = photo inside the triangle, a = lettering coverage. */
+/** RGBA pixels: rgb = photo inside the window, a = lettering coverage. */
 export const createArtwork = async (content: ArtworkContent) => {
   const [image] = await Promise.all([
     loadImage(content.photo),

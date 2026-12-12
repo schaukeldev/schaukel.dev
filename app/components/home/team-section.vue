@@ -10,7 +10,7 @@ const { t } = useI18n()
     :headline="t('team.eyebrow')"
     :title="t('team.title')"
   >
-    <div class="flex flex-wrap justify-center gap-10">
+    <div class="flex flex-wrap justify-center gap-4">
       <HomeTeamCard
         v-for="member in team"
         :key="member.id"

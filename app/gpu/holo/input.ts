@@ -1,6 +1,6 @@
 /** Card half-size in shader units and the shader's screen mapping. */
 const CARD_HALF = [0.64, 0.91] as const
-const SCREEN_SPAN = 2.5
+const SCREEN_SPAN = 2.0
 
 export type HoloTarget = {
   /** Pointer in card units: ±1 at the card edges. */
