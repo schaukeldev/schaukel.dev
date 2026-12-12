@@ -94,7 +94,7 @@ shared/
 
 1. ✅ **Setup**: branch, vgpu MCP, packages, i18n, WGSL loader, server preset.
 2. ✅ **Skeleton**: layout, header, locale toggle, all sections with content but no GPU effects. Contact form with SMTP route.
-3. **Particle ocean**: port, tune performance, fallback.
+3. ✅ **Particle ocean**: port, tune performance, fallback.
 4. **Liquid-glass cards**: port, drag with Anime.js.
 5. **Holo cards**: runtime textures from photo and name, gyroscope.
 6. **Scrolling**: Anime.js scroll choreography across all sections.

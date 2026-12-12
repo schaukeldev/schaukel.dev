@@ -44,6 +44,7 @@ export default defineNuxtConfig({
   },
 
   i18n: {
+    baseUrl: "https://schaukel.dev",
     defaultLocale: "de",
     strategy: "prefix_except_default",
     locales: [
