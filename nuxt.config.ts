@@ -43,6 +43,8 @@ export default defineNuxtConfig({
       /** Secret key (`sk-...`) of the Cap site key, used for siteverify. */
       secret: "",
     },
+    /** Reverse proxies in front of the server; the client IP is that many X-Forwarded-For entries from the end. */
+    trustedProxyHops: 1,
     public: {
       cap: {
         /** Widget endpoint, e.g. `https://cap.schaukel.dev/<site-key>/`. Empty turns the captcha off. */

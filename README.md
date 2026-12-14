@@ -24,6 +24,7 @@ Copy `.env.example` to `.env` and fill it in:
 | `NUXT_SMTP_TO` | Where contact mails go |
 | `NUXT_PUBLIC_CAP_API_ENDPOINT` | Cap widget endpoint, `https://<cap-host>/<site-key>/`. Empty turns the captcha off |
 | `NUXT_CAP_SECRET` | Secret key (`sk-...`) of that Cap site key |
+| `NUXT_TRUSTED_PROXY_HOPS` | Reverse proxies in front of the server, default 1. The contact form's rate limit reads the visitor's IP that many `X-Forwarded-For` entries from the end |
 
 ## Production
 

@@ -2,7 +2,7 @@ const RATE_LIMIT = 5
 const RATE_WINDOW_MS = 10 * 60 * 1000
 
 export default defineEventHandler(async (event) => {
-  const ip = getRequestIP(event, { xForwardedFor: true }) ?? "unknown"
+  const ip = getClientIp(event) ?? "unknown"
   if (!consumeRateLimit(`contact:${ip}`, RATE_LIMIT, RATE_WINDOW_MS)) {
     throw createError({ statusCode: 429, statusMessage: "Too many requests" })
   }
