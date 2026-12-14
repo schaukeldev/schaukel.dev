@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { createTimeline, stagger } from "animejs"
+import { animate, createTimeline, stagger } from "animejs"
 
 type States = "word" | "logo"
 
@@ -18,11 +18,28 @@ const bar = useTemplateRef("bar")
 const leftLeg = useTemplateRef("leftLeg")
 const rightLeg = useTemplateRef("rightLeg")
 
+const cssTransitionDuration = ref(1000)
+
+// WebKit has no CSS `d` property, so the path can't morph via a CSS transition there.
+let cssPathSupport: boolean | undefined
+const supportsCssPath = () => cssPathSupport ??= CSS.supports("d", "path('M0 0')")
+
 const updateD = (el: MaybeRef<SVGPathElement | null>, d: string) => {
   const element = unref(el)
   if (!element) return console.log("element not found")
 
-  element.style.d = `path('${d}')`
+  if (supportsCssPath()) {
+    element.style.d = `path('${d}')`
+    return
+  }
+
+  // Fallback: tween the `d` attribute. All states of a path share the same commands,
+  // so anime.js can interpolate the numbers; a new call replaces a running tween.
+  animate(element, {
+    d,
+    duration: cssTransitionDuration.value,
+    ease: "inOutExpo",
+  })
 }
 
 const frameStates = {
@@ -76,8 +93,6 @@ const getStartPositions = () => {
   }
 }
 const startPositions = getStartPositions()
-
-const cssTransitionDuration = ref(1000)
 
 const toLogo = async () => {
   if (!root.value) return console.log("root not found")
