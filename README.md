@@ -23,28 +23,11 @@ Copy `.env.example` to `.env` and fill it in:
 | `NUXT_SMTP_FROM` | Sender address of contact mails |
 | `NUXT_SMTP_TO` | Where contact mails go |
 
-## Team photos
-
-The photos are not in git. Put them into `public/team/` before you build:
-`paul.jpg` and `oskar.jpg`, square, about 800 × 800 px (see `app/data/team.ts`).
-Without them the team cards show a placeholder.
-
-## Docker
-
-The image installs, builds and runs on Bun (multi-stage, see `Dockerfile`). Native
-packages are built inside the image, so build on (or for) the target platform.
-Build from a checkout that has the team photos in `public/team/`: they are copied
-into the image from the build context.
+## Production
 
 ```bash
-docker compose up -d --build   # reads .env, serves on port 3000 (PORT=8080 to change)
+bun run build
+bun .output/server/index.mjs   # serves on port 3000 (HOST and PORT to change)
 ```
 
-Without compose:
-
-```bash
-docker build -t schaukel-website .
-docker run -d --env-file .env -p 3000:3000 schaukel-website
-```
-
-The container has a health check on `/`. Put a reverse proxy with TLS in front of it.
+The `.output` folder bundles its own dependencies. Put a reverse proxy with TLS in front of it.

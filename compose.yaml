@@ -1,9 +1,0 @@
-# Runs the site in production mode. Secrets come from .env (see .env.example).
-services:
-  web:
-    build: .
-    image: schaukel-website
-    restart: unless-stopped
-    env_file: .env
-    ports:
-      - "${PORT:-3000}:3000"

@@ -4,7 +4,7 @@ export type TeamMember = {
   image: string
 }
 
-/** Shown when a member's photo is missing (photos are not in git). */
+/** Shown when a member's photo is missing. */
 export const PHOTO_PLACEHOLDER = "/team/placeholder.svg"
 
 export const team: TeamMember[] = [
