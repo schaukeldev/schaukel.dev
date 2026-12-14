@@ -16,7 +16,7 @@ A homepage for Schaukel GbR (IT solutions) with a dark, mysterious, artsy look.
 | Animation / scrolling | Anime.js 4 |
 | i18n | `@nuxtjs/i18n` (German + English) |
 | Mail | Nodemailer via SMTP to our own mail server |
-| Blog | Nuxt Content (kept from the placeholder) |
+| Blog | Nuxt Content, kept in the repo but switched off (`FEATURES.blog` in `shared/utils/features.ts`) |
 | Linting | `@antfu/eslint-config` + `eslint-plugin-vaaski` + `@nuxt/eslint` |
 | Package manager | Bun |
 | Deployment | Bun server (`.output/server/index.mjs`) |
@@ -53,7 +53,7 @@ The vgpu MCP server (`https://vgpu.sh/api/mcp`) is registered in `.mcp.json`.
    - **Chestsort**: iOS app. Keep track of your stuff. (WIP)
 6. **Team**: vgpu holographic cards (`holographic-card`) for Paul Oellers and Oskar Sommer, with their photos.
 7. **Contact**: form with email and message. A server route sends it via SMTP. Honeypot field and rate limit against spam.
-8. **Footer**: imprint and privacy policy (placeholder text).
+8. **Footer**: imprint and privacy policy. Texts live in `content/legal/<locale>/`, company data in `app/data/company.ts`. The German version is binding.
 
 Scrolling: Anime.js scroll-driven animations reveal sections and fade the hero out.
 

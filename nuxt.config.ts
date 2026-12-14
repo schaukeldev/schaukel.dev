@@ -1,5 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { wgslVitePlugin } from "@vgpu/wgsl/loader-vite"
+import { FEATURES } from "./shared/utils/features"
 
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
@@ -19,7 +20,7 @@ export default defineNuxtConfig({
 
   site: {
     url: "https://schaukel.dev",
-    name: "Schaukel GbR",
+    name: "Schaukel",
   },
 
   colorMode: {
@@ -36,6 +37,16 @@ export default defineNuxtConfig({
       pass: "",
       from: "",
       to: "",
+    },
+  },
+
+  hooks: {
+    "pages:extend": (pages) => {
+      if (FEATURES.blog) return
+      // Mutate in place: Nuxt keeps the array reference.
+      for (let index = pages.length - 1; index >= 0; index--) {
+        if (pages[index]!.path.startsWith("/blog")) pages.splice(index, 1)
+      }
     },
   },
 

@@ -97,7 +97,7 @@
     "rights": "Alle Rechte vorbehalten."
   },
   "legal": {
-    "placeholder": "Diese Seite folgt in Kürze.",
+    "updated": "Stand: {date}",
     "imprint": {
       "title": "Impressum"
     },

@@ -11,5 +11,9 @@ export const navLinks: NavLink[] = [
   { key: "projects", to: "/#projects" },
   { key: "team", to: "/#team" },
   { key: "contact", to: "/#contact" },
-  { key: "blog", to: "/blog" },
+  ...(FEATURES.blog
+    ? [
+        { key: "blog", to: "/blog" },
+      ]
+    : []),
 ]
