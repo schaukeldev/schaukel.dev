@@ -1,4 +1,4 @@
-export type ProjectStatus = "wip"
+export type ProjectStatus = "wip" | "soon"
 
 export type Project = {
   id: "c4" | "chestsort"
@@ -11,7 +11,7 @@ export const projects: Project[] = [
   {
     id: "c4",
     icon: "i-lucide-dumbbell",
-    status: "wip",
+    status: "soon",
     platforms: ["Web"],
   },
   {

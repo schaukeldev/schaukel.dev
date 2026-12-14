@@ -46,7 +46,8 @@
     "eyebrow": "Was wir bauen",
     "title": "Projekte",
     "status": {
-      "wip": "In Arbeit"
+      "wip": "In Arbeit",
+      "soon": "Demnächst"
     },
     "items": {
       "c4": {
