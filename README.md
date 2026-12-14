@@ -1,6 +1,6 @@
 # schaukel.dev
 
-Homepage of Schaukel GbR. Nuxt 4, Nuxt UI, vgpu (WebGPU effects), Anime.js. Bun everywhere.
+Homepage of schaukel GbR. Nuxt 4, Nuxt UI, vgpu (WebGPU effects), Anime.js. Bun everywhere.
 
 ## Development
 

@@ -1,10 +1,10 @@
-# Schaukel GbR — Company Homepage
+# schaukel GbR — Company Homepage
 
 Replaces the placeholder at [schaukel.dev](https://schaukel.dev). Built on branch `feat/company-homepage`.
 
 ## Goal
 
-A homepage for Schaukel GbR (IT solutions) with a dark, mysterious, artsy look.
+A homepage for schaukel GbR (IT solutions) with a dark, mysterious, artsy look.
 
 ## Tech stack
 
@@ -35,7 +35,7 @@ The vgpu MCP server (`https://vgpu.sh/api/mcp`) is registered in `.mcp.json`.
 - Dark mode only. Dark, mysterious mood.
 - Colors from the placeholder: primary `yellow` as accent on neutral `mauve`. The custom palettes (`abyss`, `pierce`, `wine`, `banana`) stay available.
 - Font: Albert Sans. Square corners (`--ui-radius: 0`).
-- Animated Schaukel logo (word ↔ logo morph) from the placeholder.
+- Animated schaukel logo (word ↔ logo morph) from the placeholder.
 
 ## Home page
 

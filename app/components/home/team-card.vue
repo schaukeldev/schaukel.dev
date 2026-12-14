@@ -13,7 +13,7 @@ const content = computed(() => ({
   photoFallback: PHOTO_PLACEHOLDER,
   name: props.member.name,
   role: t("team.role"),
-  label: "Schaukel",
+  label: "schaukel",
 }))
 </script>
 

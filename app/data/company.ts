@@ -6,8 +6,8 @@
  */
 export const company = {
   name: "Paul Bernhard Oellers & Oskar Sommer GbR",
-  brand: "Schaukel",
-  partners: ["Paul Bernhard Oellers", "Oskar Sommer"],
+  brand: "schaukel",
+  partners: ["Paul Oellers", "Oskar Sommer"],
   street: "Bergerstraße 10",
   postalCode: "16225",
   city: "Eberswalde",

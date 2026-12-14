@@ -21,7 +21,7 @@ export default defineNuxtConfig({
 
   site: {
     url: "https://schaukel.dev",
-    name: "Schaukel",
+    name: "schaukel",
   },
 
   colorMode: {

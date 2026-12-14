@@ -141,7 +141,7 @@ void main() {
     beam(uv + swirl * 0.85 - vec2(uShift, 0.0))
   );
 
-  // Schaukel: the pointer lights the picture in the accent colour instead of
+  // schaukel: the pointer lights the picture in the accent colour instead of
   // the original's RGB convergence error.
   float accent = fall * uMagnet.z * uAccentGain;
 

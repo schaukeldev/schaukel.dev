@@ -1,6 +1,6 @@
 // Holographic team card, after the vgpu holographic-card example: a matte
 // graphite card whose foil only shows in the grazing light of the pointer.
-// Schaukel's version:
+// schaukel's version:
 // - kept subtle: no foil pattern, only a soft gold sheen and glint under the
 //   pointer, and a slight tilt;
 // - the photo sits in a rounded square window; artwork (rgb = photo, a = lettering)
