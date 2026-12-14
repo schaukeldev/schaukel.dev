@@ -5,6 +5,15 @@
 
 @theme static {
   --font-sans: "Albert Sans", sans-serif;
+  /* Page colour = the CRT tube (app/gpu/crt/settings.ts `paper`). */
+  --color-backdrop: #050505;
+}
+
+/* The page itself is the backdrop colour, so overscroll, browser bars and
+   safe areas on phones never show Nuxt UI's lighter default background. */
+html,
+body {
+  background-color: var(--color-backdrop);
 }
 
 :root {
@@ -102,4 +111,29 @@
   --color-banana-800: #5d5834;
   --color-banana-900: #322f19;
   --color-banana-950: #1c1a0c;
+}
+
+/* Anchor targets land below the fixed header. */
+[id] {
+  scroll-margin-top: var(--ui-header-height);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Hero elements wait hidden for their entrance; the delayed animation shows them anyway if scripts fail. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-hero] {
+    opacity: 0;
+    animation: hero-failsafe 0s 4s forwards;
+  }
+}
+
+@keyframes hero-failsafe {
+  to {
+    opacity: 1;
+  }
 }

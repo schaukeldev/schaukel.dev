@@ -21,6 +21,14 @@ const createAuthorSchema = () => z.object({
 
 export default defineContentConfig({
   collections: {
+    /** Imprint and privacy policy, one file per locale: legal/<locale>/<page>.md */
+    legal: defineCollection({
+      type: "page",
+      source: "legal/**/*.md",
+      schema: z.object({
+        updated: z.string(),
+      }),
+    }),
     blog: defineCollection({
       type: "page",
       source: "blog/*.md",

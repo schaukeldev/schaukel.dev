@@ -1,0 +1,108 @@
+{
+  "nav": {
+    "services": "Services",
+    "projects": "Projects",
+    "team": "Team",
+    "contact": "Contact",
+    "blog": "Blog",
+    "language": "Language",
+    "menu": "Menu"
+  },
+  "hero": {
+    "claim": "Software with Momentum",
+    "lead": "IT solutions from schaukel. Websites, apps, hosting and everything in between.",
+    "cta": "Get in touch",
+    "scroll": "Scroll down"
+  },
+  "services": {
+    "eyebrow": "What we do",
+    "title": "Services",
+    "items": {
+      "websites": {
+        "title": "Websites & Webshops",
+        "description": "Fast, distinctive websites and shops that are easy to run."
+      },
+      "apps": {
+        "title": "Apps",
+        "description": "Native and cross-platform apps for iOS, Android and the web."
+      },
+      "hosting": {
+        "title": "Hosting",
+        "description": "Reliable hosting, domains and email, managed for you."
+      },
+      "it": {
+        "title": "IT & Technology",
+        "description": "Setup, support and advice for your hardware and software."
+      },
+      "custom": {
+        "title": "Custom Solutions",
+        "description": "Software built around your problem, not the other way round."
+      }
+    },
+    "help": "Drag the cards or use the arrow keys to reorder them.",
+    "moved": "{title} moved to position {position}."
+  },
+  "projects": {
+    "eyebrow": "What we build",
+    "title": "Projects",
+    "status": {
+      "wip": "Work in progress",
+      "soon": "Coming soon"
+    },
+    "items": {
+      "c4": {
+        "title": "C4",
+        "description": "A complete software and hardware suite for a gym: electronic lockers, a mobile app, digital signage, access control and more."
+      },
+      "chestsort": {
+        "title": "Chestsort",
+        "description": "iOS app. Keep track of your stuff."
+      }
+    },
+    "invite": {
+      "title": "Your project?",
+      "description": "The next tile might already be yours. Let's talk.",
+      "status": "Soon",
+      "cta": "Get in touch"
+    }
+  },
+  "team": {
+    "eyebrow": "Who we are",
+    "title": "Team",
+    "role": "Co-founder"
+  },
+  "contact": {
+    "eyebrow": "Say hello",
+    "title": "Contact",
+    "lead": "Tell us about your project. We usually reply within one or two days.",
+    "fields": {
+      "email": "Email",
+      "message": "Message"
+    },
+    "placeholders": {
+      "email": "you{'@'}example.com",
+      "message": "What can we do for you?"
+    },
+    "errors": {
+      "email": "Please enter a valid email address.",
+      "message": "Please write at least 10 characters."
+    },
+    "submit": "Send message",
+    "success": "Thanks! Your message is on its way.",
+    "failure": "Sending failed. Please try again later."
+  },
+  "footer": {
+    "imprint": "Imprint",
+    "privacy": "Privacy policy",
+    "rights": "All rights reserved."
+  },
+  "legal": {
+    "updated": "Last updated: {date}",
+    "imprint": {
+      "title": "Imprint"
+    },
+    "privacy": {
+      "title": "Privacy policy"
+    }
+  }
+}
