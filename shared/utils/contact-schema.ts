@@ -18,6 +18,8 @@ export const createContactSchema = (messages: ContactSchemaMessages = defaultMes
   message: z.string().trim().min(CONTACT_MESSAGE_MIN, messages.message).max(CONTACT_MESSAGE_MAX),
   // Honeypot: real users never see or fill this field.
   website: z.string().max(0).optional(),
+  // Cap proof-of-work token; the server checks it when the captcha is configured.
+  capToken: z.string().max(2000).optional(),
 })
 
 export type ContactPayload = z.infer<ReturnType<typeof createContactSchema>>

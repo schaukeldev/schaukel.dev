@@ -13,6 +13,7 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
+    "@cap.js/wasm": "0.0.8",
     "@iconify-json/lucide": "^1.2.162",
     "@iconify-json/material-symbols": "^1.2.101",
     "@iconify-json/simple-icons": "^1.2.105",
@@ -30,11 +31,13 @@
     "@vueuse/core": "^15.1.0",
     "@vueuse/nuxt": "^15.1.0",
     "animejs": "^4.5.0",
+    "cap-widget": "^0.1.66",
     "lottie-web": "^5.13.0",
     "nodemailer": "^10.6.6",
     "nuxt": "^4.7.0",
     "nuxt-og-image": "^7.3.0",
     "nuxt-studio": "^1.8.2",
+    "pako": "2.1.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "unstorage": "^1.17.6",

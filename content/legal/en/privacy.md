@@ -52,6 +52,19 @@ Providing your data is voluntary. Without an email address and a message, howeve
 
 To protect the contact form against mass spam, we limit the number of messages per IP address. For this, our server keeps your IP address in memory for ten minutes. It is not stored permanently and is discarded automatically afterwards. The legal basis is Art. 6(1)(f) GDPR. Our legitimate interest is protection against abuse.
 
+### Spam protection with Cap
+
+We also protect the contact form with [Cap](https://trycap.dev), open-source software against automated requests. We run Cap ourselves on our own server in Germany. No data is sent to its maker or to other third parties, and we serve all files it needs ourselves.
+
+Cap only becomes active once you start filling in the contact form. Then the following happens:
+
+- Your browser loads a computational puzzle from our Cap server and solves it locally (proof of work). This keeps your processor busy for a few seconds.
+- Cap checks some technical properties of your browser to detect automated browsers. This check runs in your browser; only its result is transmitted.
+- Our Cap server processes your IP address to answer the request and to limit the number of requests per IP address. We have configured Cap not to store IP addresses.
+- When you submit the form, our web server checks the result once with our Cap server. The result is valid for at most two hours and contains no data that identifies you.
+
+Cap sets no cookies and stores nothing in your browser's local storage. The legal basis is Art. 6(1)(f) GDPR. Our legitimate interest is protection against spam and abuse. Where Cap reads information from your browser, this is permitted without consent under § 25(2) no. 2 TDDDG, because it is strictly necessary to transmit your message securely through the contact form you are using. If you do not want to use Cap, you can always write to us directly by email.
+
 ## 5. Cookies and local storage
 
 We do not use cookies for analytics or advertising. To make the website work, we only store the following settings in your browser:

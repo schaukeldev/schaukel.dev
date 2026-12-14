@@ -9,8 +9,23 @@ const schema = computed(() => createContactSchema({
   message: t("contact.errors.message"),
 }))
 
-const state = reactive<Partial<ContactPayload>>({ email: "", message: "", website: "" })
+const state = reactive<Partial<ContactPayload>>({
+  email: "",
+  message: "",
+  website: "",
+  capToken: "",
+})
 const sending = ref(false)
+
+const captchaEnabled = !!useRuntimeConfig().public.cap.apiEndpoint
+const captcha = useTemplateRef<{ reset: () => void }>("captcha")
+// The widget contacts the Cap server and starts solving on the first mouse move
+// anywhere on the page, so it only mounts once someone starts using the form.
+const captchaArmed = ref(false)
+const armCaptcha = () => {
+  captchaArmed.value = captchaEnabled
+}
+const canSubmit = computed(() => !captchaEnabled || !!state.capToken)
 
 const onSubmit = async (event: FormSubmitEvent<ContactPayload>) => {
   sending.value = true
@@ -29,13 +44,14 @@ const onSubmit = async (event: FormSubmitEvent<ContactPayload>) => {
       icon: "i-lucide-x",
     })
   } finally {
+    captcha.value?.reset()
     sending.value = false
   }
 }
 </script>
 
 <template>
-  <UForm :schema="schema" :state="state" class="flex flex-col gap-4" @submit="onSubmit">
+  <UForm :schema="schema" :state="state" class="flex flex-col gap-4" @submit="onSubmit" @focusin="armCaptcha">
     <UFormField :label="t('contact.fields.email')" name="email" required>
       <UInput
         v-model="state.email"
@@ -66,9 +82,14 @@ const onSubmit = async (event: FormSubmitEvent<ContactPayload>) => {
       class="absolute -left-[9999px] size-px opacity-0"
     >
 
+    <div v-if="captchaEnabled" class="min-h-[58px]">
+      <HomeContactCaptcha v-if="captchaArmed" ref="captcha" v-model="state.capToken" />
+    </div>
+
     <UButton
       type="submit"
       :loading="sending"
+      :disabled="!canSubmit"
       trailing-icon="i-lucide-send"
       class="self-start"
     >

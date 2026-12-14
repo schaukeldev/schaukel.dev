@@ -1,4 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { fileURLToPath } from "node:url"
 import { wgslVitePlugin } from "@vgpu/wgsl/loader-vite"
 import { FEATURES } from "./shared/utils/features"
 
@@ -38,6 +39,22 @@ export default defineNuxtConfig({
       from: "",
       to: "",
     },
+    cap: {
+      /** Secret key (`sk-...`) of the Cap site key, used for siteverify. */
+      secret: "",
+    },
+    public: {
+      cap: {
+        /** Widget endpoint, e.g. `https://cap.schaukel.dev/<site-key>/`. Empty turns the captcha off. */
+        apiEndpoint: "",
+      },
+    },
+  },
+
+  vue: {
+    compilerOptions: {
+      isCustomElement: tag => tag === "cap-widget",
+    },
   },
 
   hooks: {
@@ -53,6 +70,19 @@ export default defineNuxtConfig({
   nitro: {
     // Bun runs the server; tracing then picks Bun builds of dependencies.
     preset: "bun",
+    // Serve the Cap widget's solvers ourselves instead of loading them from jsDelivr.
+    publicAssets: [
+      {
+        dir: fileURLToPath(new URL("node_modules/@cap.js/wasm/browser", import.meta.url)),
+        baseURL: "/_cap/wasm",
+        maxAge: 60 * 60 * 24 * 365,
+      },
+      {
+        dir: fileURLToPath(new URL("node_modules/pako/dist", import.meta.url)),
+        baseURL: "/_cap/pako",
+        maxAge: 60 * 60 * 24 * 365,
+      },
+    ],
   },
 
   i18n: {

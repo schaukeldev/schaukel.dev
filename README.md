@@ -22,6 +22,8 @@ Copy `.env.example` to `.env` and fill it in:
 | `NUXT_SMTP_USER`, `NUXT_SMTP_PASS` | Mail server login |
 | `NUXT_SMTP_FROM` | Sender address of contact mails |
 | `NUXT_SMTP_TO` | Where contact mails go |
+| `NUXT_PUBLIC_CAP_API_ENDPOINT` | Cap widget endpoint, `https://<cap-host>/<site-key>/`. Empty turns the captcha off |
+| `NUXT_CAP_SECRET` | Secret key (`sk-...`) of that Cap site key |
 
 ## Production
 

@@ -50,6 +50,19 @@ Die Angabe deiner Daten ist freiwillig. Ohne E-Mail-Adresse und Nachricht könne
 
 Um das Kontaktformular vor massenhaftem Spam zu schützen, begrenzen wir die Anzahl der Nachrichten pro IP-Adresse. Dafür hält unser Server deine IP-Adresse für zehn Minuten im Arbeitsspeicher. Sie wird dabei nicht dauerhaft gespeichert und danach automatisch verworfen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt im Schutz vor Missbrauch.
 
+### Spam-Schutz mit Cap
+
+Zusätzlich schützen wir das Kontaktformular mit [Cap](https://trycap.dev), einer quelloffenen Software gegen automatisierte Anfragen. Cap betreiben wir selbst auf unserem eigenen Server in Deutschland. Es werden dabei keine Daten an den Hersteller oder andere Dritte übermittelt, und alle dafür nötigen Dateien liefern wir selbst aus.
+
+Cap wird erst aktiv, wenn du anfängst, das Kontaktformular auszufüllen. Dann geschieht Folgendes:
+
+- Dein Browser lädt von unserem Cap-Server eine Rechenaufgabe und löst sie lokal (Proof of Work). Das beansprucht deinen Prozessor für einige Sekunden.
+- Dabei prüft Cap einige technische Merkmale deines Browsers, um automatisierte Browser zu erkennen. Diese Prüfung findet in deinem Browser statt; übermittelt wird nur ihr Ergebnis.
+- Unser Cap-Server verarbeitet dabei deine IP-Adresse, um die Anfrage zu beantworten und die Zahl der Anfragen pro IP-Adresse zu begrenzen. Wir haben Cap so eingestellt, dass IP-Adressen nicht gespeichert werden.
+- Beim Absenden prüft unser Webserver das Ergebnis einmalig bei unserem Cap-Server. Das Ergebnis ist höchstens zwei Stunden gültig und enthält keine Daten, die dich identifizieren.
+
+Cap setzt keine Cookies und legt nichts im lokalen Speicher deines Browsers ab. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt im Schutz vor Spam und Missbrauch. Soweit Cap dabei Informationen aus deinem Browser ausliest, ist das nach § 25 Abs. 2 Nr. 2 TDDDG ohne Einwilligung zulässig, weil es unbedingt erforderlich ist, um deine Nachricht über das von dir genutzte Kontaktformular sicher zu übermitteln. Möchtest du Cap nicht nutzen, kannst du uns jederzeit direkt per E-Mail schreiben.
+
 ## 5. Cookies und lokaler Speicher
 
 Wir verwenden keine Cookies zu Analyse- oder Werbezwecken. Damit die Website funktioniert, speichern wir lediglich folgende Einstellungen in deinem Browser:
