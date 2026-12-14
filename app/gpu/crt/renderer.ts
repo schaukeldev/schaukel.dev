@@ -70,7 +70,7 @@ export const createCrtRenderer = (container: HTMLElement) => {
     const reduced = prefersReduced()
     state.clock += dt
     if (!reduced) state.time += dt * CRT_LOOK.speed
-    magnet.step(dt, !reduced)
+    magnet.step(dt, state.clock, !reduced)
 
     // Under reduced motion the picture is still: render until it settles, then rest.
     const transient = (!reduced && state.clock < INTRO_SECONDS) || magnet.settling()

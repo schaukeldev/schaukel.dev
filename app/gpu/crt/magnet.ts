@@ -1,53 +1,60 @@
 const TAU = Math.PI * 2
-/** Spring frequency of the swirl following the pointer. */
+/** Spring frequency of the swirl following its target. */
 const OMEGA = TAU / 0.3
+/**
+ * Without a pointer (first load, phones) the glow drifts slowly around this
+ * spot in the upper middle, so the accent is there from the start.
+ */
+const IDLE = {
+  x: 0.5,
+  y: 0.4,
+  reachX: 0.2,
+  reachY: 0.12,
+  strength: 0.8,
+}
+
+const idleAt = (clock: number): [number, number] => [
+  IDLE.x + IDLE.reachX * Math.sin(clock * 0.13),
+  IDLE.y + IDLE.reachY * Math.sin(clock * 0.09 + 1.3),
+]
 
 /**
- * The pointer "magnet": a swirl in the picture that follows the pointer on a
- * spring and fades in while the pointer is over the page.
+ * The "magnet": a yellow-lit swirl in the picture. It follows the pointer on a
+ * spring while the pointer is over the page, and drifts on its own otherwise.
  */
 export const createMagnet = () => {
+  const [startX, startY] = idleAt(0)
   const state = {
-    x: 0.5,
-    y: 0.5,
+    x: startX,
+    y: startY,
     vx: 0,
     vy: 0,
-    strength: 0,
+    strength: IDLE.strength,
   }
-  let pointer = [0.5, 0.5] as [number, number]
-  let goal = 0
+  let pointer: [number, number] | null = null
+  let target: [number, number] = [startX, startY]
+  let goal = IDLE.strength
 
   /** Pointer position as 0–1 of the backdrop, or null when it left the page. */
   const point = (position: [number, number] | null) => {
-    if (!position) {
-      goal = 0
-      return
-    }
-    // Arriving from nowhere: start the swirl where the pointer is.
-    if (goal === 0 && state.strength < 0.02) {
-      Object.assign(state, {
-        x: position[0],
-        y: position[1],
-        vx: 0,
-        vy: 0,
-      })
-    }
     pointer = position
-    goal = 1
   }
 
-  const step = (dt: number, enabled: boolean) => {
-    state.vx += (-OMEGA * OMEGA * (state.x - pointer[0]) - 2 * OMEGA * state.vx) * dt
-    state.vy += (-OMEGA * OMEGA * (state.y - pointer[1]) - 2 * OMEGA * state.vy) * dt
+  const step = (dt: number, clock: number, enabled: boolean) => {
+    target = pointer ?? idleAt(clock)
+    goal = !enabled
+      ? 0
+      : pointer ? 1 : IDLE.strength
+    state.vx += (-OMEGA * OMEGA * (state.x - target[0]) - 2 * OMEGA * state.vx) * dt
+    state.vy += (-OMEGA * OMEGA * (state.y - target[1]) - 2 * OMEGA * state.vy) * dt
     state.x += state.vx * dt
     state.y += state.vy * dt
-    const target = enabled ? goal : 0
-    state.strength += (target - state.strength) * (1 - Math.exp(-dt / 0.18))
+    state.strength += (goal - state.strength) * (1 - Math.exp(-dt / 0.18))
   }
 
   /** Still moving or fading, so the picture must keep rendering. */
   const settling = () => Math.abs(state.strength - goal) > 0.002
-    || (state.strength > 0.002 && (Math.abs(state.vx) + Math.abs(state.vy) > 0.0005 || Math.abs(state.x - pointer[0]) > 0.0005))
+    || (state.strength > 0.002 && (Math.abs(state.vx) + Math.abs(state.vy) > 0.0005 || Math.abs(state.x - target[0]) > 0.0005))
 
   return { state, point, step, settling }
 }
