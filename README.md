@@ -33,4 +33,6 @@ The site runs as a Docker container (`Dockerfile`, `compose.yaml`). The image in
 docker compose up -d --build   # reads .env, serves on port 3000 (PORT=8080 to change)
 ```
 
+Pushes to `main` build the image in GitHub Actions (`.github/workflows/image.yml`) and push it to `ghcr.io/schaukeldev/schaukel.dev`.
+
 The container has a health check on `/`. Put a reverse proxy with TLS in front of it. Cap runs separately; the site only needs its endpoint and secret in `.env`.
