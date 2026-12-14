@@ -7,7 +7,7 @@ const year = new Date().getFullYear()
 
 <template>
   <footer class="px-6 py-8 flex flex-col md:flex-row gap-4 justify-between items-center text-sm text-muted border-t border-default">
-    <span>© {{ year }} {{ company.brand }} · {{ company.name }}. {{ t("footer.rights") }}</span>
+    <span>© {{ year }} {{ company.brand }}. {{ t("footer.rights") }}</span>
 
     <nav class="flex gap-4">
       <ULink to="/imprint">
