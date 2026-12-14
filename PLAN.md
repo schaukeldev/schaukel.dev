@@ -18,8 +18,8 @@ A homepage for schaukel GbR (IT solutions) with a dark, mysterious, artsy look.
 | Mail | Nodemailer via SMTP to our own mail server |
 | Blog | Nuxt Content, kept in the repo but switched off (`FEATURES.blog` in `shared/utils/features.ts`) |
 | Linting | `@antfu/eslint-config` + `eslint-plugin-vaaski` + `@nuxt/eslint` |
-| Package manager | Bun |
-| Deployment | Bun server (`.output/server/index.mjs`) |
+| Package manager | Bun (also in Docker) |
+| Deployment | Docker container (site only; Cap runs separately) |
 
 The vgpu MCP server (`https://vgpu.sh/api/mcp`) is registered in `.mcp.json`.
 
@@ -98,5 +98,5 @@ shared/
 4. ✅ **Liquid-glass cards**: port, drag with Anime.js.
 5. ✅ **Holo cards**: runtime textures from photo and name, gyroscope.
 6. ✅ **Scrolling**: Anime.js scroll choreography across all sections.
-7. ✅ **Config**: `.env.example` with SMTP variables. (Docker setup dropped.)
+7. ✅ **Docker**: Bun-based Dockerfile, `.dockerignore`, compose file for the site, `.env.example`.
 8. **Polish**: lint and typecheck, mobile and no-WebGPU checks, accessibility.

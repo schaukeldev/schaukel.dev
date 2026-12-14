@@ -27,9 +27,10 @@ Copy `.env.example` to `.env` and fill it in:
 
 ## Production
 
+The site runs as a Docker container (`Dockerfile`, `compose.yaml`). The image installs, builds and runs on Bun; native packages are built inside the image, so build on (or for) the target platform.
+
 ```bash
-bun run build
-bun .output/server/index.mjs   # serves on port 3000 (HOST and PORT to change)
+docker compose up -d --build   # reads .env, serves on port 3000 (PORT=8080 to change)
 ```
 
-The `.output` folder bundles its own dependencies. Put a reverse proxy with TLS in front of it.
+The container has a health check on `/`. Put a reverse proxy with TLS in front of it. Cap runs separately; the site only needs its endpoint and secret in `.env`.
