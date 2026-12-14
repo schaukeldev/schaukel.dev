@@ -20,8 +20,9 @@ export const useSectionReveal = (target: MaybeRefOrGetter<HTMLElement | null | u
     ]
     const eyebrows = query("[data-scramble]")
     const words = query("[data-word]")
+    // Cards carry a description slot of their own; those move with their card.
     const blocks = [
-      ...query("[data-slot=description]"),
+      ...query("[data-slot=description]").filter(el => !el.closest("[data-reveal]")),
       ...query("[data-reveal]"),
     ]
 
@@ -40,12 +41,12 @@ export const useSectionReveal = (target: MaybeRefOrGetter<HTMLElement | null | u
       }, 0)
       .add(words, {
         ...RISE,
-        delay: stagger(70),
-      }, 120)
+        delay: stagger(50),
+      }, 60)
       .add(blocks, {
         ...SURFACE,
-        delay: stagger(120),
-      }, 380)
+        delay: stagger(60),
+      }, 150)
 
     // An IntersectionObserver, unlike Anime.js' onScroll, also fires when the
     // page jumps straight to a section (anchor links, reloads mid-page).
@@ -54,7 +55,7 @@ export const useSectionReveal = (target: MaybeRefOrGetter<HTMLElement | null | u
       if (!entries.some(entry => entry.isIntersecting)) return
       played.play()
       observer?.disconnect()
-    }, { rootMargin: "0px 0px -15% 0px" })
+    }, { rootMargin: "0px 0px -5% 0px" })
     observer.observe(root)
   })
 
