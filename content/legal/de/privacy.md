@@ -10,7 +10,7 @@ Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website 
 ::company-address
 ::
 
-Vertreten durch die Gesellschafter Paul Oellers und Oskar Sommer. Für alle Fragen zum Datenschutz erreichst du uns unter der oben genannten E-Mail-Adresse. Einen Datenschutzbeauftragten haben wir nicht benannt, da wir dazu nicht verpflichtet sind.
+Vertreten durch die Gesellschafter Paul Bernhard Oellers und Oskar Sommer. Für alle Fragen zum Datenschutz erreichst du uns unter der oben genannten E-Mail-Adresse. Einen Datenschutzbeauftragten haben wir nicht benannt, da wir dazu nicht verpflichtet sind.
 
 ## 2. Das Wichtigste in Kürze
 

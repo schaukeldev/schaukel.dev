@@ -10,15 +10,7 @@ _This is a translation for convenience. Only the [German version](/imprint) is l
 ::company-address
 ::
 
-**Represented by the partners:** Paul Oellers, Oskar Sommer
-
-## Register entry
-
-<!-- TODO before launch: fill in from the register extract, same as the German version. -->
-
-Registered in the Gesellschaftsregister (register of civil-law partnerships).<br>
-Register court: Amtsgericht [TODO]<br>
-Register number: GsR [TODO]
+**Represented by the partners:** Paul Bernhard Oellers, Oskar Sommer
 
 ## Consumer dispute resolution
 

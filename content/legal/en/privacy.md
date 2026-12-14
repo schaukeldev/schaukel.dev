@@ -12,7 +12,7 @@ The controller responsible for processing personal data on this website within t
 ::company-address
 ::
 
-Represented by the partners Paul Oellers and Oskar Sommer. For any questions about data protection, contact us at the email address above. We have not appointed a data protection officer, as we are not required to.
+Represented by the partners Paul Bernhard Oellers and Oskar Sommer. For any questions about data protection, contact us at the email address above. We have not appointed a data protection officer, as we are not required to.
 
 ## 2. Summary
 

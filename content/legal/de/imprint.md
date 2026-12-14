@@ -8,15 +8,7 @@ updated: Dezember 2026
 ::company-address
 ::
 
-**Vertreten durch die Gesellschafter:** Paul Oellers, Oskar Sommer
-
-## Registereintrag
-
-<!-- TODO before launch: fill in from the register extract. The company name in app/data/company.ts must then match the register exactly (usually ending in "eGbR"). -->
-
-Eingetragen im Gesellschaftsregister.<br>
-Registergericht: Amtsgericht [TODO]<br>
-Registernummer: GsR [TODO]
+**Vertreten durch die Gesellschafter:** Paul Bernhard Oellers, Oskar Sommer
 
 ## Verbraucherstreitbeilegung
 
