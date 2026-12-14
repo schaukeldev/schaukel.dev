@@ -12,7 +12,7 @@ export const projects: Project[] = [
     id: "c4",
     icon: "i-lucide-dumbbell",
     status: "soon",
-    platforms: ["Web"],
+    platforms: ["Web", "Hybrid-Native", "Server"],
   },
   {
     id: "chestsort",
